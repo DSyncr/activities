@@ -1,0 +1,20 @@
+{
+  "id": "behance",
+  "name": "Behance",
+  "description": "Shows viewing a project, search, or jobs section",
+  "category": "Creative",
+  "icon": "🖼️",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://behance.net/*",
+  "origins": [
+    "*://behance.net/*",
+    "*://behance.net",
+    "*://www.behance.net/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Behance",
+  "activityType": "WATCHING"
+}

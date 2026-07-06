@@ -1,0 +1,19 @@
+{
+  "id": "codepen",
+  "name": "CodePen",
+  "description": "Shows editing a pen, exploring pens, or searching",
+  "category": "Development",
+  "icon": "🖊️",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://codepen.io/*",
+  "origins": [
+    "*://codepen.io/*",
+    "*://codepen.io"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open CodePen",
+  "activityType": "PLAYING"
+}

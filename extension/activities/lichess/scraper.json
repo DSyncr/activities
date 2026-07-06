@@ -1,0 +1,66 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/training"
+                               },
+                      "emit":  {
+                                   "mode":  "puzzles",
+                                   "context":  "Solving puzzles",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/analysis"
+                               },
+                      "emit":  {
+                                   "mode":  "analysis",
+                                   "context":  "Analyzing a game",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/tournament/"
+                               },
+                      "emit":  {
+                                   "mode":  "tournament",
+                                   "context":  "In a tournament",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/study/"
+                               },
+                      "emit":  {
+                                   "mode":  "study",
+                                   "context":  "Studying",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/learn"
+                               },
+                      "emit":  {
+                                   "mode":  "learn",
+                                   "context":  "Learning",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

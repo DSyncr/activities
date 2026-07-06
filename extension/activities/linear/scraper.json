@@ -1,0 +1,36 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/project/"
+                               },
+                      "emit":  {
+                                   "mode":  "project",
+                                   "context":  "Viewing a project",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/inbox"
+                               },
+                      "emit":  {
+                                   "mode":  "inbox",
+                                   "context":  "In inbox",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

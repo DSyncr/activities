@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode", "state"] },
+  "rules": [
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/issues/\\d+" },
+      "extract": { "state": { "pathRegex": "^/([^/]+/[^/]+)/issues", "group": 1 } },
+      "emit": { "mode": "issue", "details": "Viewing an issue", "state": "{state}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/issues" },
+      "extract": { "state": { "pathRegex": "^/([^/]+/[^/]+)/issues", "group": 1 } },
+      "emit": { "mode": "issues", "details": "Browsing issues", "state": "{state}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/pulls/\\d+" },
+      "extract": { "state": { "pathRegex": "^/([^/]+/[^/]+)/pulls", "group": 1 } },
+      "emit": { "mode": "pr", "details": "Viewing a pull request", "state": "{state}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/pulls" },
+      "extract": { "state": { "pathRegex": "^/([^/]+/[^/]+)/pulls", "group": 1 } },
+      "emit": { "mode": "prs", "details": "Browsing pull requests", "state": "{state}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/src" },
+      "extract": { "state": { "pathRegex": "^/([^/]+/[^/]+)/src", "group": 1 } },
+      "emit": { "mode": "code", "details": "Browsing code", "state": "{state}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/?$" },
+      "extract": { "state": { "pathRegex": "^/([^/]+/[^/]+?)/?$", "group": 1 } },
+      "emit": { "mode": "repo", "details": "Viewing a repository", "state": "{state}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/explore" },
+      "emit": { "mode": "explore", "details": "Exploring repositories", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/?$" },
+      "extract": { "state": { "pathRegex": "^/([^/]+)/?$", "group": 1 } },
+      "emit": { "mode": "profile", "details": "Viewing a profile", "state": "{state}", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

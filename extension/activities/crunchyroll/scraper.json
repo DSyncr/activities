@@ -1,0 +1,317 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "changeDetection": {
+    "seekThreshold": 5,
+    "alwaysSendOn": ["mode", "browsingContext", "searchQuery"],
+    "compareFields": [
+      "title",
+      "seriesTitle",
+      "seasonNumber",
+      "episodeNumber",
+      "episodeTitle",
+      "paused"
+    ],
+    "playbackFields": {
+      "time": "currentTime",
+      "paused": "paused"
+    }
+  },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/watch/" },
+      "extract": {
+        "episodeId": { "pathRegex": "/watch/([^/]+)", "group": 1 },
+        "ogTitle": { "metaContent": "og:title" },
+        "episodeCms": {
+          "fetchJson": {
+            "url": "https://www.crunchyroll.com/content/v2/cms/objects/{episodeId}?locale=en-US",
+            "credentials": "include",
+            "cacheKey": "cms:watch:{episodeId}",
+            "ttlMs": 300000
+          }
+        },
+        "seriesId": {
+          "coalesce": [
+            { "jsonPathFirst": "data.*.series_id", "from": "{episodeCms}" },
+            { "jsonPath": "data.0.series_id", "from": "{episodeCms}" }
+          ]
+        },
+        "seriesCms": {
+          "fetchJson": {
+            "skipIfEmpty": ["seriesId"],
+            "url": "https://www.crunchyroll.com/content/v2/cms/series/{seriesId}?locale=en-US",
+            "credentials": "include",
+            "cacheKey": "cms:series:{seriesId}",
+            "ttlMs": 300000
+          }
+        },
+        "seriesTitle": {
+          "coalesce": [
+            { "selectorText": ".show-title-link" },
+            { "selectorText": "[data-t=\"series-title\"]" },
+            { "selectorText": "[class*=\"series-title\"]" },
+            { "jsonPathFirst": "data.title", "from": "{seriesCms}" },
+            { "scriptJson": { "requireKey": "partOfSeries", "jsonPath": "partOfSeries.name" } },
+            {
+              "regexReplace": {
+                "source": "{ogTitle}",
+                "pattern": "\\s*\\|\\s*Crunchyroll\\s*$",
+                "replacement": ""
+              }
+            },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "title": {
+          "coalesce": [
+            { "selectorText": ".show-title-link" },
+            { "selectorText": "[class*=\"series-title\"]" },
+            { "jsonPathFirst": "data.title", "from": "{seriesCms}" },
+            { "scriptJson": { "requireKey": "partOfSeries", "jsonPath": "partOfSeries.name" } },
+            {
+              "regexReplace": {
+                "source": "{ogTitle}",
+                "pattern": "\\s*\\|\\s*Crunchyroll\\s*$",
+                "replacement": ""
+              }
+            },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "episodeTitle": {
+          "coalesce": [
+            { "selectorText": "[data-t=\"episode-title\"]" },
+            { "selectorText": "[class*=\"episode-title\"]" },
+            { "selectorText": "h1[class*=\"title\"]" },
+            { "jsonPathFirst": "data.*.title", "from": "{episodeCms}" },
+            { "jsonPath": "data.0.title", "from": "{episodeCms}" },
+            { "scriptJson": { "jsonPath": "name" } }
+          ]
+        },
+        "metaLine": {
+          "coalesce": [
+            { "selectorText": "[class*=\"episode-metadata\"]" },
+            { "selectorText": "[data-t=\"episode-metadata\"]" },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "seasonNumber": {
+          "coalesce": [
+            { "scriptJson": { "jsonPath": "partOfSeason.seasonNumber" } },
+            {
+              "regexReplace": {
+                "source": "{metaLine}",
+                "pattern": ".*[Ss]eason\\s*(\\d+).*",
+                "replacement": "$1"
+              }
+            }
+          ]
+        },
+        "episodeNumber": {
+          "coalesce": [
+            { "scriptJson": { "jsonPath": "episodeNumber" } },
+            {
+              "regexReplace": {
+                "source": "{metaLine}",
+                "pattern": ".*[Ee]pisode\\s*(\\d+).*",
+                "replacement": "$1"
+              }
+            }
+          ]
+        },
+        "seriesHrefRaw": {
+          "coalesce": [
+            { "selectorAttr": { "selector": "a[href*=\"/series/\"]", "attr": "href" } },
+            { "scriptJson": { "jsonPath": "partOfSeries.url" } },
+            { "jsonPathFirst": "data.*.series_slug", "from": "{episodeCms}" }
+          ]
+        },
+        "seriesUrl": {
+          "coalesce": [
+            { "template": "https://www.crunchyroll.com/series/{seriesId}" },
+            {
+              "regexReplace": {
+                "source": "{seriesHrefRaw}",
+                "pattern": "^/(series/.+)$",
+                "replacement": "https://www.crunchyroll.com/$1"
+              }
+            }
+          ]
+        },
+        "playback": {
+          "video": { "selector": "video" }
+        }
+      },
+      "emit": {
+        "mode": "watching",
+        "title": "{title}",
+        "seriesTitle": "{seriesTitle}",
+        "episodeTitle": "{episodeTitle}",
+        "seasonNumber": "{seasonNumber}",
+        "episodeNumber": "{episodeNumber}",
+        "currentTime": "{playback.currentTime}",
+        "duration": "{playback.duration}",
+        "paused": "{playback.paused}",
+        "seriesUrl": "{seriesUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/series/" },
+      "extract": {
+        "seriesPageId": { "pathRegex": "^/series/([^/]+)", "group": 1 },
+        "ogTitle": { "metaContent": "og:title" },
+        "seriesCms": {
+          "fetchJson": {
+            "skipIfEmpty": ["seriesPageId"],
+            "url": "https://www.crunchyroll.com/content/v2/cms/series/{seriesPageId}?locale=en-US",
+            "credentials": "include",
+            "cacheKey": "cms:series:{seriesPageId}",
+            "ttlMs": 300000
+          }
+        },
+        "title": {
+          "coalesce": [
+            { "selectorText": "h1" },
+            { "jsonPathFirst": "data.title", "from": "{seriesCms}" },
+            {
+              "regexReplace": {
+                "source": "{ogTitle}",
+                "pattern": "\\s*\\|\\s*Crunchyroll\\s*$",
+                "replacement": ""
+              }
+            },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "synopsis": { "metaContent": "og:description" }
+      },
+      "emit": {
+        "mode": "preview",
+        "title": "{title}",
+        "synopsis": "{synopsis}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/search" },
+          { "urlParamExists": "q" }
+        ]
+      },
+      "extract": {
+        "searchQuery": {
+          "coalesce": [
+            { "urlParam": "q" },
+            { "urlParam": "query" },
+            { "urlParam": "keyword" }
+          ]
+        }
+      },
+      "require": ["searchQuery"],
+      "emit": {
+        "mode": "search",
+        "searchQuery": "{searchQuery}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/watchlist(?:/|$)" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Watchlist",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/history(?:/|$)" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "History",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/simulcasts(?:/|$)" },
+          { "pathRegex": "^/simulcastcalendar(?:/|$)" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Simulcasts",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/music(?:/|$)" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Music",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/discover(?:/|$)" },
+          { "pathRegex": "^/browse(?:/|$)" },
+          { "pathRegex": "^/videos(?:/|$)" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Discover",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/account(?:/|$)" },
+          { "pathRegex": "^/settings(?:/|$)" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Account",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/news(?:/|$)" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "News",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/$" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Home",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "mode": "browsing",
+      "browsing": true,
+      "browsingContext": "Crunchyroll",
+      "pageUrl": "{url}"
+    }
+  }
+}

@@ -1,0 +1,615 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "changeDetection": {
+    "compareFields": [
+      "mode",
+      "details",
+      "state",
+      "handle",
+      "displayName",
+      "postText",
+      "searchQuery",
+      "profileTab",
+      "context"
+    ]
+  },
+  "rules": [
+    {
+      "when": { "pathRegex": "^/profile/[^/]+/post/[^/]+/(liked-by|reposted-by|quotes)$" },
+      "extract": {
+        "profileRef": { "pathRegex": "^/profile/([^/]+)/post/", "group": 1 },
+        "postRkey": { "pathRegex": "/post/([^/]+)/", "group": 1 },
+        "engagementTab": { "pathRegex": "/(liked-by|reposted-by|quotes)$", "group": 1 },
+        "postUri": { "template": "at://{profileRef}/app.bsky.feed.post/{postRkey}" },
+        "profileData": {
+          "fetchJson": {
+            "skipIfEmpty": ["profileRef"],
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={profileRef}",
+            "cacheKey": "bsky:profile:{profileRef}",
+            "ttlMs": 300000
+          }
+        },
+        "postThread": {
+          "fetchJson": {
+            "skipIfEmpty": ["postUri"],
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri={postUri}",
+            "cacheKey": "bsky:post:{postUri}",
+            "ttlMs": 120000
+          }
+        },
+        "handle": {
+          "coalesce": [
+            { "jsonPath": "thread.post.author.handle", "from": "{postThread}" },
+            { "jsonPath": "handle", "from": "{profileData}" },
+            { "template": "{profileRef}" }
+          ]
+        },
+        "displayName": {
+          "coalesce": [
+            { "jsonPath": "thread.post.author.displayName", "from": "{postThread}" },
+            { "jsonPath": "displayName", "from": "{profileData}" }
+          ]
+        },
+        "postText": {
+          "coalesce": [
+            { "jsonPath": "thread.post.record.text", "from": "{postThread}" },
+            { "selectorText": "[data-testid=\"postText\"]" }
+          ]
+        },
+        "avatarUrl": {
+          "coalesce": [
+            { "jsonPath": "thread.post.author.avatar", "from": "{postThread}" },
+            { "jsonPath": "avatar", "from": "{profileData}" },
+            {
+              "selectorAttr": {
+                "selector": "img[src*=\"cdn.bsky.app/img/avatar\"]",
+                "attr": "src"
+              }
+            }
+          ]
+        },
+        "profileUrl": {
+          "coalesce": [
+            { "template": "https://bsky.app/profile/{handle}" },
+            { "template": "https://bsky.app/profile/{profileRef}" }
+          ]
+        }
+      },
+      "require": ["profileRef", "postRkey"],
+      "emit": {
+        "mode": "viewing_post_engagement",
+        "engagementTab": "{engagementTab}",
+        "details": "@{handle}",
+        "state": "{postText}",
+        "handle": "{handle}",
+        "displayName": "{displayName}",
+        "postText": "{postText}",
+        "avatarUrl": "{avatarUrl}",
+        "profileUrl": "{profileUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/profile/[^/]+/post/[^/]+$" },
+      "extract": {
+        "profileRef": { "pathRegex": "^/profile/([^/]+)/post/", "group": 1 },
+        "postRkey": { "pathRegex": "/post/([^/]+)$", "group": 1 },
+        "postUri": { "template": "at://{profileRef}/app.bsky.feed.post/{postRkey}" },
+        "profileData": {
+          "fetchJson": {
+            "skipIfEmpty": ["profileRef"],
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={profileRef}",
+            "cacheKey": "bsky:profile:{profileRef}",
+            "ttlMs": 300000
+          }
+        },
+        "postThread": {
+          "fetchJson": {
+            "skipIfEmpty": ["postUri"],
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri={postUri}",
+            "cacheKey": "bsky:post:{postUri}",
+            "ttlMs": 120000
+          }
+        },
+        "handle": {
+          "coalesce": [
+            { "jsonPath": "thread.post.author.handle", "from": "{postThread}" },
+            { "jsonPath": "handle", "from": "{profileData}" },
+            { "template": "{profileRef}" }
+          ]
+        },
+        "displayName": {
+          "coalesce": [
+            { "jsonPath": "thread.post.author.displayName", "from": "{postThread}" },
+            { "jsonPath": "displayName", "from": "{profileData}" }
+          ]
+        },
+        "postText": {
+          "coalesce": [
+            { "jsonPath": "thread.post.record.text", "from": "{postThread}" },
+            { "selectorText": "[data-testid=\"postText\"]" }
+          ]
+        },
+        "likeCount": { "jsonPath": "thread.post.likeCount", "from": "{postThread}" },
+        "repostCount": { "jsonPath": "thread.post.repostCount", "from": "{postThread}" },
+        "replyCount": { "jsonPath": "thread.post.replyCount", "from": "{postThread}" },
+        "avatarUrl": {
+          "coalesce": [
+            { "jsonPath": "thread.post.author.avatar", "from": "{postThread}" },
+            { "jsonPath": "avatar", "from": "{profileData}" },
+            {
+              "selectorAttr": {
+                "selector": "img[src*=\"cdn.bsky.app/img/avatar\"]",
+                "attr": "src"
+              }
+            }
+          ]
+        },
+        "thumbUrl": {
+          "coalesce": [
+            { "jsonPath": "thread.post.embed.images.0.thumb", "from": "{postThread}" },
+            { "jsonPath": "thread.post.embed.media.images.0.thumb", "from": "{postThread}" }
+          ]
+        },
+        "profileUrl": {
+          "coalesce": [
+            { "template": "https://bsky.app/profile/{handle}" },
+            { "template": "https://bsky.app/profile/{profileRef}" }
+          ]
+        }
+      },
+      "require": ["profileRef", "postRkey"],
+      "emit": {
+        "mode": "viewing_post",
+        "details": "@{handle}",
+        "state": "{postText}",
+        "handle": "{handle}",
+        "displayName": "{displayName}",
+        "postText": "{postText}",
+        "likeCount": "{likeCount}",
+        "repostCount": "{repostCount}",
+        "replyCount": "{replyCount}",
+        "avatarUrl": "{avatarUrl}",
+        "thumbUrl": "{thumbUrl}",
+        "profileUrl": "{profileUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/profile/[^/]+/feed/[^/]+" },
+      "extract": {
+        "profileRef": { "pathRegex": "^/profile/([^/]+)/feed/", "group": 1 },
+        "feedRkey": { "pathRegex": "/feed/([^/]+)", "group": 1 },
+        "profileData": {
+          "fetchJson": {
+            "skipIfEmpty": ["profileRef"],
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={profileRef}",
+            "cacheKey": "bsky:profile:{profileRef}",
+            "ttlMs": 300000
+          }
+        },
+        "handle": {
+          "coalesce": [
+            { "jsonPath": "handle", "from": "{profileData}" },
+            { "template": "{profileRef}" }
+          ]
+        },
+        "displayName": {
+          "coalesce": [
+            { "jsonPath": "displayName", "from": "{profileData}" },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "avatarUrl": {
+          "coalesce": [
+            { "jsonPath": "avatar", "from": "{profileData}" },
+            {
+              "selectorAttr": {
+                "selector": "img[src*=\"cdn.bsky.app/img/avatar\"]",
+                "attr": "src"
+              }
+            }
+          ]
+        }
+      },
+      "require": ["profileRef"],
+      "emit": {
+        "mode": "viewing_profile",
+        "profileTab": "feed",
+        "feedRkey": "{feedRkey}",
+        "details": "Viewing {displayName}'s feed",
+        "state": "@{handle}",
+        "handle": "{handle}",
+        "displayName": "{displayName}",
+        "avatarUrl": "{avatarUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/profile/[^/]+/lists/[^/]+" },
+      "extract": {
+        "profileRef": { "pathRegex": "^/profile/([^/]+)/lists/", "group": 1 },
+        "listRkey": { "pathRegex": "/lists/([^/]+)", "group": 1 },
+        "profileData": {
+          "fetchJson": {
+            "skipIfEmpty": ["profileRef"],
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={profileRef}",
+            "cacheKey": "bsky:profile:{profileRef}",
+            "ttlMs": 300000
+          }
+        },
+        "handle": {
+          "coalesce": [
+            { "jsonPath": "handle", "from": "{profileData}" },
+            { "template": "{profileRef}" }
+          ]
+        },
+        "displayName": {
+          "coalesce": [
+            { "jsonPath": "displayName", "from": "{profileData}" },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "avatarUrl": {
+          "coalesce": [
+            { "jsonPath": "avatar", "from": "{profileData}" },
+            {
+              "selectorAttr": {
+                "selector": "img[src*=\"cdn.bsky.app/img/avatar\"]",
+                "attr": "src"
+              }
+            }
+          ]
+        }
+      },
+      "require": ["profileRef"],
+      "emit": {
+        "mode": "viewing_profile",
+        "profileTab": "lists",
+        "listRkey": "{listRkey}",
+        "details": "Viewing {displayName}'s list",
+        "state": "@{handle}",
+        "handle": "{handle}",
+        "displayName": "{displayName}",
+        "avatarUrl": "{avatarUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/profile/[^/]+/(followers|follows|known-followers|search)$" },
+      "extract": {
+        "profileRef": { "pathRegex": "^/profile/([^/]+)/", "group": 1 },
+        "profileTab": { "pathRegex": "/(followers|follows|known-followers|search)$", "group": 1 },
+        "profileData": {
+          "fetchJson": {
+            "skipIfEmpty": ["profileRef"],
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={profileRef}",
+            "cacheKey": "bsky:profile:{profileRef}",
+            "ttlMs": 300000
+          }
+        },
+        "handle": {
+          "coalesce": [
+            { "jsonPath": "handle", "from": "{profileData}" },
+            { "template": "{profileRef}" }
+          ]
+        },
+        "displayName": {
+          "coalesce": [
+            { "jsonPath": "displayName", "from": "{profileData}" },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "bio": {
+          "coalesce": [
+            { "jsonPath": "description", "from": "{profileData}" },
+            { "metaContent": "og:description" }
+          ]
+        },
+        "avatarUrl": {
+          "coalesce": [
+            { "jsonPath": "avatar", "from": "{profileData}" },
+            {
+              "selectorAttr": {
+                "selector": "img[src*=\"cdn.bsky.app/img/avatar\"]",
+                "attr": "src"
+              }
+            }
+          ]
+        }
+      },
+      "require": ["profileRef"],
+      "emit": {
+        "mode": "viewing_profile",
+        "profileTab": "{profileTab}",
+        "details": "Viewing {displayName}'s profile",
+        "state": "@{handle}",
+        "handle": "{handle}",
+        "displayName": "{displayName}",
+        "bio": "{bio}",
+        "avatarUrl": "{avatarUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/profile/[^/]+/?$" },
+      "extract": {
+        "profileRef": { "pathRegex": "^/profile/([^/]+)/?$", "group": 1 },
+        "profileData": {
+          "fetchJson": {
+            "skipIfEmpty": ["profileRef"],
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={profileRef}",
+            "cacheKey": "bsky:profile:{profileRef}",
+            "ttlMs": 300000
+          }
+        },
+        "handle": {
+          "coalesce": [
+            { "jsonPath": "handle", "from": "{profileData}" },
+            { "template": "{profileRef}" }
+          ]
+        },
+        "displayName": {
+          "coalesce": [
+            { "jsonPath": "displayName", "from": "{profileData}" },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "bio": {
+          "coalesce": [
+            { "jsonPath": "description", "from": "{profileData}" },
+            { "metaContent": "og:description" }
+          ]
+        },
+        "avatarUrl": {
+          "coalesce": [
+            { "jsonPath": "avatar", "from": "{profileData}" },
+            {
+              "selectorAttr": {
+                "selector": "img[src*=\"cdn.bsky.app/img/avatar\"]",
+                "attr": "src"
+              }
+            }
+          ]
+        },
+        "followersCount": { "jsonPath": "followersCount", "from": "{profileData}" },
+        "followsCount": { "jsonPath": "followsCount", "from": "{profileData}" },
+        "postsCount": { "jsonPath": "postsCount", "from": "{profileData}" }
+      },
+      "require": ["profileRef"],
+      "emit": {
+        "mode": "viewing_profile",
+        "profileTab": "posts",
+        "details": "Viewing {displayName}'s profile",
+        "state": "@{handle}",
+        "handle": "{handle}",
+        "displayName": "{displayName}",
+        "bio": "{bio}",
+        "avatarUrl": "{avatarUrl}",
+        "followersCount": "{followersCount}",
+        "followsCount": "{followsCount}",
+        "postsCount": "{postsCount}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/profile/[^/]+/rss$" },
+      "extract": {
+        "profileRef": { "pathRegex": "^/profile/([^/]+)/rss$", "group": 1 },
+        "profileData": {
+          "fetchJson": {
+            "skipIfEmpty": ["profileRef"],
+            "url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={profileRef}",
+            "cacheKey": "bsky:profile:{profileRef}",
+            "ttlMs": 300000
+          }
+        },
+        "handle": {
+          "coalesce": [
+            { "jsonPath": "handle", "from": "{profileData}" },
+            { "template": "{profileRef}" }
+          ]
+        },
+        "displayName": {
+          "coalesce": [
+            { "jsonPath": "displayName", "from": "{profileData}" },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "avatarUrl": {
+          "coalesce": [
+            { "jsonPath": "avatar", "from": "{profileData}" },
+            {
+              "selectorAttr": {
+                "selector": "img[src*=\"cdn.bsky.app/img/avatar\"]",
+                "attr": "src"
+              }
+            }
+          ]
+        }
+      },
+      "require": ["profileRef"],
+      "emit": {
+        "mode": "viewing_profile",
+        "profileTab": "rss",
+        "details": "Viewing {displayName}'s RSS feed",
+        "state": "@{handle}",
+        "handle": "{handle}",
+        "displayName": "{displayName}",
+        "avatarUrl": "{avatarUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/search" },
+      "extract": {
+        "searchQuery": {
+          "coalesce": [
+            { "urlParam": "q" },
+            { "selectorText": "input[placeholder*=\"Search\"]" }
+          ]
+        }
+      },
+      "require": ["searchQuery"],
+      "emit": {
+        "mode": "searching",
+        "details": "Searching Bluesky for",
+        "state": "{searchQuery}",
+        "searchQuery": "{searchQuery}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/messages/[^/]+" },
+      "emit": {
+        "mode": "browsing",
+        "details": "In a conversation",
+        "context": "Messages",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/messages" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing Messages",
+        "context": "Messages",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/notifications/activity" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Viewing activity",
+        "context": "Notifications",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/notifications" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing Notifications",
+        "context": "Notifications",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/moderation" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Managing moderation",
+        "context": "Moderation",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/settings" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing Settings",
+        "context": "Settings",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/feeds" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Discovering feeds",
+        "context": "Feeds",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/saved" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing Bookmarks",
+        "context": "Bookmarks",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/lists" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing Lists",
+        "context": "Lists",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/hashtag/([^/]+)" },
+      "extract": {
+        "hashtag": { "pathRegex": "^/hashtag/([^/]+)", "group": 1 }
+      },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing hashtag",
+        "state": "#{hashtag}",
+        "context": "Hashtag",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/topic/([^/]+)" },
+      "extract": {
+        "topic": { "pathRegex": "^/topic/([^/]+)", "group": 1 }
+      },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing topic",
+        "state": "{topic}",
+        "context": "Topic",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/start/[^/]+/[^/]+" },
+          { "pathRegex": "^/starter-pack/[^/]+/[^/]+" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "details": "Viewing a starter pack",
+        "context": "Starter pack",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/video-feed" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Watching videos",
+        "context": "Video feed",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/?$" },
+          { "pathIncludes": "/download" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing Home",
+        "context": "Home",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "mode": "browsing",
+      "details": "Browsing Bluesky",
+      "pageUrl": "{url}"
+    }
+  }
+}

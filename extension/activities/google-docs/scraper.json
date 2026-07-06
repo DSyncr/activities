@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/document/" },
+      "emit": { "mode": "docs", "context": "Editing a document", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/spreadsheets/" },
+      "emit": { "mode": "sheets", "context": "Working on a spreadsheet", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/presentation/" },
+      "emit": { "mode": "slides", "context": "Editing a presentation", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/forms/" },
+      "emit": { "mode": "forms", "context": "Working on a form", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/drawings/" },
+      "emit": { "mode": "drawings", "context": "Working on a drawing", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

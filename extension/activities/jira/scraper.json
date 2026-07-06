@@ -1,0 +1,36 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/boards/"
+                               },
+                      "emit":  {
+                                   "mode":  "board",
+                                   "context":  "Viewing a board",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/jira/software/projects/"
+                               },
+                      "emit":  {
+                                   "mode":  "project",
+                                   "context":  "In a project",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

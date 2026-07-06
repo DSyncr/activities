@@ -1,0 +1,101 @@
+{
+  "version": 2,
+  "pollMs": 1500,
+  "events": [
+    "yt-navigate-finish",
+    "yt-page-data-updated"
+  ],
+  "changeDetection": {
+    "seekThreshold": 3,
+    "playbackResyncMs": 8000,
+    "playbackResetThreshold": 3,
+    "alwaysSendOn": ["paused", "title", "artist", "videoId", "duration", "albumArt"],
+    "compareFields": [
+      "title",
+      "artist",
+      "paused",
+      "albumArt",
+      "videoId",
+      "duration"
+    ],
+    "playbackFields": {
+      "time": "currentTime",
+      "paused": "paused"
+    }
+  },
+  "rules": [
+    {
+      "when": {
+        "selectorExists": "ytmusic-player-bar"
+      },
+      "extract": {
+        "title": {
+          "coalesce": [
+            { "selectorText": "ytmusic-player-bar .title" },
+            { "selectorText": ".ytmusic-player-bar .title" }
+          ]
+        },
+        "artist": {
+          "coalesce": [
+            { "selectorAll": { "selector": "ytmusic-player-bar .byline a", "index": 0, "attr": "textContent" } },
+            { "selectorText": "ytmusic-player-bar .byline" }
+          ]
+        },
+        "album": {
+          "selectorAll": { "selector": "ytmusic-player-bar .byline a", "index": 1, "attr": "textContent" }
+        },
+        "albumArt": {
+          "imageUrl": {
+            "coalesce": [
+              { "selectorAttr": { "selector": "ytmusic-player-bar img.image", "attr": "src", "stripQuery": true } },
+              { "selectorAttr": { "selector": "ytmusic-player-bar .image img", "attr": "src", "stripQuery": true } },
+              { "selectorAttr": { "selector": "ytmusic-player-bar img", "attr": "src", "stripQuery": true } }
+            ],
+            "rejectIfIncludes": ["data:image", "blank"]
+          }
+        },
+        "playerHref": {
+          "selectorAttr": { "selector": "ytmusic-player-bar a[href*='watch?v=']", "attr": "href" }
+        },
+        "videoId": {
+          "coalesce": [
+            {
+              "regexMatch": {
+                "source": "{playerHref}",
+                "pattern": "[?&]v=([^&]+)"
+              }
+            },
+            { "urlParam": "v" }
+          ]
+        },
+        "playback": {
+          "helper": "ytmusic.playerPlayback"
+        }
+      },
+      "require": ["title"],
+      "emit": {
+        "mode": "listening",
+        "title": "{title}",
+        "artist": "{artist}",
+        "album": "{album}",
+        "albumArt": "{albumArt}",
+        "videoId": "{videoId}",
+        "currentTime": "{playback.currentTime}",
+        "duration": "{playback.duration}",
+        "paused": "{playback.paused}",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "fallback": {
+    "whenMissing": ["title"],
+    "emit": {
+      "browsing": true
+    }
+  },
+  "default": {
+    "emit": {
+      "browsing": true
+    }
+  }
+}

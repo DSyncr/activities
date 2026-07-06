@@ -1,0 +1,73 @@
+{
+  "id": "argos",
+  "name": "Argos",
+  "description": "Privacy-first Argos presence; opt in to show product names, images, prices, and search terms",
+  "category": "Shopping",
+  "icon": "🛒",
+  "logo": "logo.png",
+  "version": "1.1.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://www.argos.co.uk/*",
+  "origins": [
+    "*://www.argos.co.uk/*",
+    "*://www.argos.co.uk",
+    "*://argos.co.uk/*",
+    "*://argos.co.uk"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Argos",
+  "activityType": "PLAYING",
+  "settings": [
+    { "type": "header", "label": "Privacy" },
+    {
+      "key": "showProductDetails",
+      "type": "toggle",
+      "label": "Show product details",
+      "description": "Include product name and price when viewing a product page",
+      "default": false
+    },
+    {
+      "key": "showProductImage",
+      "type": "toggle",
+      "label": "Show product image",
+      "description": "Use the product photo as Discord artwork instead of the Argos logo",
+      "default": false
+    },
+    {
+      "key": "showSearchQueries",
+      "type": "toggle",
+      "label": "Show search queries",
+      "description": "Include what you are searching for on Argos",
+      "default": false
+    },
+    {
+      "key": "showCategoryNames",
+      "type": "toggle",
+      "label": "Show category names",
+      "description": "Include the category you are browsing",
+      "default": false
+    },
+    {
+      "key": "detailedBrowsing",
+      "type": "toggle",
+      "label": "Detailed browsing labels",
+      "description": "Show specific pages like Basket or Offers instead of generic \"Browsing Argos\"",
+      "default": false
+    },
+    {
+      "key": "shareBrowsing",
+      "type": "toggle",
+      "label": "Share browsing activity",
+      "description": "Show presence when browsing Argos outside of products or search",
+      "default": true
+    },
+    {
+      "key": "showButtons",
+      "type": "toggle",
+      "label": "Show page button",
+      "description": "Add an \"Open Argos\" button linking to the current page",
+      "default": false
+    }
+  ]
+}

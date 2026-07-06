@@ -1,0 +1,269 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "changeDetection": {
+    "alwaysSendOn": ["mode", "browsingContext", "context"],
+    "compareFields": ["mode", "browsingContext", "context"]
+  },
+  "rules": [
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/gp/cart" },
+          { "pathIncludes": "/cart/smart-wagon" },
+          { "pathRegex": "^/cart/?$" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Cart",
+        "context": "Viewing cart",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/hz/wishlist" },
+          { "pathIncludes": "/gp/registry/wishlist" },
+          { "pathIncludes": "/registries/" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Wishlist",
+        "context": "Viewing wishlist",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/gp/your-account/order-history" },
+          { "pathIncludes": "/gp/css/order-history" },
+          { "pathIncludes": "/your-orders" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Orders",
+        "context": "Viewing orders",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/gp/your-account" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Account",
+        "context": "Viewing account",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "/dp/[A-Z0-9]{10}" },
+          { "pathRegex": "/-/dp/[A-Z0-9]{10}" },
+          { "pathIncludes": "/gp/product/" },
+          { "pathIncludes": "/gp/aw/d/" }
+        ]
+      },
+      "emit": {
+        "mode": "viewing_product",
+        "context": "Viewing a product",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "all": [
+          { "pathRegex": "^/s(?:/|$|\\?)" },
+          { "urlParamExists": "k" }
+        ]
+      },
+      "emit": {
+        "mode": "search",
+        "context": "Searching for items",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "all": [
+          { "pathRegex": "^/s" },
+          { "urlParamExists": "i" }
+        ]
+      },
+      "extract": {
+        "deptSlug": { "urlParam": "i" },
+        "browsingContext": {
+          "regexReplace": {
+            "source": "{deptSlug}",
+            "pattern": "-",
+            "replacement": " "
+          }
+        }
+      },
+      "require": ["browsingContext"],
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "{browsingContext}",
+        "context": "Browsing items",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/b(?:/|$|\\?)" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Categories",
+        "context": "Browsing categories",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/deals" },
+          { "pathIncludes": "/gp/goldbox" },
+          { "pathIncludes": "/events/" },
+          { "pathIncludes": "/outlet" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Deals",
+        "context": "Browsing deals",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/gp/prime" },
+          { "pathIncludes": "/Amazon-Prime" },
+          { "pathRegex": "^/prime(?:/|$)" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Prime",
+        "context": "Browsing Prime",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/stores/" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Store",
+        "context": "Browsing a store",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/gp/help/customer" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Help",
+        "context": "Browsing help",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/gp/browse.html" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Browse",
+        "context": "Browsing items",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/gp/bestsellers" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Best Sellers",
+        "context": "Browsing items",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/gp/new-releases" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "New Releases",
+        "context": "Browsing items",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/gp/movers-and-shakers" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Movers & Shakers",
+        "context": "Browsing items",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/gp/most-wished-for" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Most Wished For",
+        "context": "Browsing items",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/gp/gift-central" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Gift Central",
+        "context": "Browsing items",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/$" },
+          { "pathIncludes": "/gp/homepage.html" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Home",
+        "context": "Browsing Amazon",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "mode": "browsing",
+      "browsing": true,
+      "browsingContext": "Amazon",
+      "context": "Browsing Amazon",
+      "pageUrl": "{url}"
+    }
+  }
+}

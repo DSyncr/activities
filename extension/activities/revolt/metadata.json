@@ -1,0 +1,20 @@
+{
+  "id": "revolt",
+  "name": "Revolt",
+  "description": "Shows in a channel, server, or DM — not server or channel names",
+  "category": "Social",
+  "icon": "⚡",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://app.revolt.chat/*",
+  "origins": [
+    "*://app.revolt.chat/*",
+    "*://app.revolt.chat",
+    "*://revolt.chat/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Revolt",
+  "activityType": "PLAYING"
+}

@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": {
+    "compareFields": ["mode"]
+  },
+  "rules": [
+    {
+      "when": { "pathRegex": "^/search/" },
+      "emit": { "mode": "reading", "context": "Reading an answer", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

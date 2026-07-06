@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "changeDetection": {
+    "compareFields": ["mode", "details", "state"]
+  },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/activities" },
+      "emit": { "mode": "activities", "details": "Browsing supported activities", "state": "dsyncr.com", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/download" },
+      "emit": { "mode": "download", "details": "Getting Syncr", "state": "dsyncr.com", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/changelog" },
+      "emit": { "mode": "changelog", "details": "Reading the changelog", "state": "dsyncr.com", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/faq" },
+      "emit": { "mode": "faq", "details": "Reading the FAQ", "state": "dsyncr.com", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/$" },
+      "emit": { "mode": "home", "details": "Checking out Syncr", "state": "dsyncr.com", "pageUrl": "{url}" }
+    }
+  ],
+  "default": {
+    "emit": { "mode": "browsing", "details": "Browsing the Syncr site", "state": "dsyncr.com", "pageUrl": "{url}" }
+  }
+}

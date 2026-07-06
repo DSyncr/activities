@@ -1,0 +1,20 @@
+{
+  "id": "deviantart",
+  "name": "DeviantArt",
+  "description": "Shows viewing artwork, search, or explore section",
+  "category": "Social",
+  "icon": "🎨",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://deviantart.com/*",
+  "origins": [
+    "*://deviantart.com/*",
+    "*://deviantart.com",
+    "*://www.deviantart.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open DeviantArt",
+  "activityType": "WATCHING"
+}

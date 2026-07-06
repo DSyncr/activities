@@ -1,0 +1,20 @@
+{
+  "id": "letterboxd",
+  "name": "Letterboxd",
+  "description": "Shows film, profile, list, diary, or reviews page — not film titles",
+  "category": "Entertainment",
+  "icon": "🎬",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://letterboxd.com/*",
+  "origins": [
+    "*://letterboxd.com/*",
+    "*://letterboxd.com",
+    "*://www.letterboxd.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Letterboxd",
+  "activityType": "WATCHING"
+}

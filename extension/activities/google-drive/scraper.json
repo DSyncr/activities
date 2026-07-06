@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "pollMs": 4000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/drive/folders/" },
+      "emit": { "mode": "folder", "context": "Browsing a folder", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/drive/shared-drives" },
+      "emit": { "mode": "shared", "context": "Browsing Shared Drives", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/drive/shared-with-me" },
+      "emit": { "mode": "shared_me", "context": "Browsing Shared with Me", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/drive/trash" },
+      "emit": { "mode": "trash", "context": "Browsing Trash", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "mode": "drive", "context": "Browsing Drive", "pageUrl": "{url}" } }
+}

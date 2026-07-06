@@ -1,0 +1,21 @@
+{
+  "id": "teams",
+  "name": "Microsoft Teams",
+  "description": "Shows in a meeting or chat — not meeting or channel names",
+  "category": "Productivity",
+  "icon": "👥",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://teams.microsoft.com/*",
+  "origins": [
+    "*://teams.microsoft.com/*",
+    "*://teams.microsoft.com",
+    "*://teams.live.com/*",
+    "*://teams.live.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Teams",
+  "activityType": "PLAYING"
+}

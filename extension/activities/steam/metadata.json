@@ -1,0 +1,21 @@
+{
+  "id": "steam",
+  "name": "Steam",
+  "description": "Shows game, profile, workshop, or market title, hub section, search, and artwork",
+  "category": "Gaming",
+  "icon": "🎮",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://*.steampowered.com/*",
+  "origins": [
+    "*://*.steampowered.com/*",
+    "*://*.steampowered.com",
+    "*://steamcommunity.com/*",
+    "*://steamcommunity.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open on Steam",
+  "activityType": "PLAYING"
+}

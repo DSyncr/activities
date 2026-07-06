@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": {
+        "any": [
+          { "selectorExists": ["[data-tid='calling-screen']"] },
+          { "selectorExists": ["[id='teams-app-bar'][data-tid='app-bar']", "[data-testid='calling-composite-container']"] }
+        ]
+      },
+      "emit": { "mode": "meeting", "context": "In a meeting", "pageUrl": "{url}" }
+    },
+    {
+      "when": {
+        "any": [
+          { "selectorExists": ["[data-tid='message-compose-box-inner']"] },
+          { "selectorExists": ["[aria-label='Type a message'][contenteditable]"] }
+        ]
+      },
+      "emit": { "mode": "chat", "context": "In a chat", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

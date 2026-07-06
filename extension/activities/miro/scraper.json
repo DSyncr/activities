@@ -1,0 +1,26 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/templates/"
+                               },
+                      "emit":  {
+                                   "mode":  "template",
+                                   "context":  "Using a template",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

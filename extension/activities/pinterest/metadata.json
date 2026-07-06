@@ -1,0 +1,22 @@
+{
+  "id": "pinterest",
+  "name": "Pinterest",
+  "description": "Shows viewing a pin, search, or browsing ideas",
+  "category": "Social",
+  "icon": "📌",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://pinterest.com/*",
+  "origins": [
+    "*://pinterest.com/*",
+    "*://pinterest.com",
+    "*://www.pinterest.com/*",
+    "*://pinterest.de/*",
+    "*://pinterest.co.uk/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Pinterest",
+  "activityType": "WATCHING"
+}

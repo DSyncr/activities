@@ -1,0 +1,36 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/server/"
+                               },
+                      "emit":  {
+                                   "mode":  "server",
+                                   "context":  "In a server",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/direct/"
+                               },
+                      "emit":  {
+                                   "mode":  "dm",
+                                   "context":  "In a direct message",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

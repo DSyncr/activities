@@ -1,0 +1,476 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "changeDetection": {
+    "alwaysSendOn": ["mode", "pageUrl", "profileTab", "searchQuery"],
+    "compareFields": ["mode", "title", "details", "state", "profileName", "imageUrl", "avatarUrl", "playingCount"]
+  },
+  "rules": [
+    {
+      "when": { "pathRegex": "^/games/\\d+" },
+      "extract": {
+        "placeId": { "pathRegex": "^/games/(\\d+)", "group": 1 },
+        "universeMeta": {
+          "fetchJson": {
+            "skipIfEmpty": ["placeId"],
+            "url": "https://apis.roblox.com/universes/v1/places/{placeId}/universe",
+            "cacheKey": "rbx:place:{placeId}",
+            "ttlMs": 600000
+          }
+        },
+        "universeId": { "jsonPath": "universeId", "from": "{universeMeta}" },
+        "gameData": {
+          "fetchJson": {
+            "skipIfEmpty": ["universeId"],
+            "url": "https://games.roblox.com/v1/games?universeIds={universeId}",
+            "cacheKey": "rbx:game:{universeId}",
+            "ttlMs": 60000
+          }
+        },
+        "gameIconData": {
+          "fetchJson": {
+            "skipIfEmpty": ["universeId"],
+            "url": "https://thumbnails.roblox.com/v1/games/icons?universeIds={universeId}&returnPolicy=PlaceHolder&size=512x512&format=Png&isCircular=false",
+            "cacheKey": "rbx:gameicon:{universeId}",
+            "ttlMs": 300000
+          }
+        },
+        "title": {
+          "coalesce": [
+            { "jsonPath": "data.0.name", "from": "{gameData}" },
+            { "metaContent": "og:title" },
+            { "selectorText": "h1" }
+          ]
+        },
+        "playingCount": { "jsonPath": "data.0.playing", "from": "{gameData}" },
+        "visitsCount": { "jsonPath": "data.0.visits", "from": "{gameData}" },
+        "imageUrl": {
+          "coalesce": [
+            { "jsonPath": "data.0.imageUrl", "from": "{gameIconData}" },
+            { "metaContent": "og:image" }
+          ]
+        }
+      },
+      "require": ["placeId"],
+      "emit": {
+        "mode": "viewing_game",
+        "title": "{title}",
+        "details": "Viewing experience",
+        "state": "{title}",
+        "playingCount": "{playingCount}",
+        "visitsCount": "{visitsCount}",
+        "imageUrl": "{imageUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/users/\\d+/(friends|inventory|badges|groups|favorites|bundles|outfits)$" },
+      "extract": {
+        "userId": { "pathRegex": "^/users/(\\d+)", "group": 1 },
+        "profileTab": { "pathRegex": "/(friends|inventory|badges|groups|favorites|bundles|outfits)$", "group": 1 },
+        "userData": {
+          "fetchJson": {
+            "skipIfEmpty": ["userId"],
+            "url": "https://users.roblox.com/v1/users/{userId}",
+            "cacheKey": "rbx:user:{userId}",
+            "ttlMs": 120000
+          }
+        },
+        "avatarData": {
+          "fetchJson": {
+            "skipIfEmpty": ["userId"],
+            "url": "https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds={userId}&size=420x420&format=Png&isCircular=false",
+            "cacheKey": "rbx:avatar:{userId}",
+            "ttlMs": 300000
+          }
+        },
+        "profileName": {
+          "coalesce": [
+            { "jsonPath": "displayName", "from": "{userData}" },
+            { "jsonPath": "name", "from": "{userData}" },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "username": { "jsonPath": "name", "from": "{userData}" },
+        "avatarUrl": { "jsonPath": "data.0.imageUrl", "from": "{avatarData}" }
+      },
+      "require": ["userId"],
+      "emit": {
+        "mode": "viewing_profile",
+        "profileTab": "{profileTab}",
+        "profileName": "{profileName}",
+        "username": "{username}",
+        "details": "Viewing {profileName}'s profile",
+        "state": "@{username}",
+        "avatarUrl": "{avatarUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/users/\\d+(/profile)?/?$" },
+      "extract": {
+        "userId": { "pathRegex": "^/users/(\\d+)", "group": 1 },
+        "profileTab": { "literal": "profile" },
+        "userData": {
+          "fetchJson": {
+            "skipIfEmpty": ["userId"],
+            "url": "https://users.roblox.com/v1/users/{userId}",
+            "cacheKey": "rbx:user:{userId}",
+            "ttlMs": 120000
+          }
+        },
+        "avatarData": {
+          "fetchJson": {
+            "skipIfEmpty": ["userId"],
+            "url": "https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds={userId}&size=420x420&format=Png&isCircular=false",
+            "cacheKey": "rbx:avatar:{userId}",
+            "ttlMs": 300000
+          }
+        },
+        "profileName": {
+          "coalesce": [
+            { "jsonPath": "displayName", "from": "{userData}" },
+            { "jsonPath": "name", "from": "{userData}" },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "username": { "jsonPath": "name", "from": "{userData}" },
+        "avatarUrl": { "jsonPath": "data.0.imageUrl", "from": "{avatarData}" }
+      },
+      "require": ["userId"],
+      "emit": {
+        "mode": "viewing_profile",
+        "profileTab": "profile",
+        "profileName": "{profileName}",
+        "username": "{username}",
+        "details": "Viewing {profileName}'s profile",
+        "state": "@{username}",
+        "avatarUrl": "{avatarUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/catalog/\\d+" },
+      "extract": {
+        "assetId": { "pathRegex": "^/catalog/(\\d+)", "group": 1 },
+        "assetData": {
+          "fetchJson": {
+            "skipIfEmpty": ["assetId"],
+            "url": "https://economy.roblox.com/v2/assets/{assetId}/details",
+            "cacheKey": "rbx:asset:{assetId}",
+            "ttlMs": 300000
+          }
+        },
+        "assetThumbData": {
+          "fetchJson": {
+            "skipIfEmpty": ["assetId"],
+            "url": "https://thumbnails.roblox.com/v1/assets?assetIds={assetId}&size=420x420&format=Png&isCircular=false",
+            "cacheKey": "rbx:assetthumb:{assetId}",
+            "ttlMs": 300000
+          }
+        },
+        "title": {
+          "coalesce": [
+            { "jsonPath": "Name", "from": "{assetData}" },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "imageUrl": {
+          "coalesce": [
+            { "jsonPath": "data.0.imageUrl", "from": "{assetThumbData}" },
+            { "metaContent": "og:image" }
+          ]
+        }
+      },
+      "require": ["assetId"],
+      "emit": {
+        "mode": "viewing_catalog_item",
+        "title": "{title}",
+        "details": "Viewing catalog item",
+        "state": "{title}",
+        "imageUrl": "{imageUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/groups/\\d+/(store|members|affiliates|shout|events)$" },
+      "extract": {
+        "groupId": { "pathRegex": "^/groups/(\\d+)", "group": 1 },
+        "groupTab": { "pathRegex": "/(store|members|affiliates|shout|events)$", "group": 1 },
+        "groupData": {
+          "fetchJson": {
+            "skipIfEmpty": ["groupId"],
+            "url": "https://groups.roblox.com/v1/groups/{groupId}",
+            "cacheKey": "rbx:group:{groupId}",
+            "ttlMs": 120000
+          }
+        },
+        "groupIconData": {
+          "fetchJson": {
+            "skipIfEmpty": ["groupId"],
+            "url": "https://thumbnails.roblox.com/v1/groups/icons?groupIds={groupId}&size=420x420&format=Png&isCircular=false",
+            "cacheKey": "rbx:groupicon:{groupId}",
+            "ttlMs": 300000
+          }
+        },
+        "title": {
+          "coalesce": [
+            { "jsonPath": "name", "from": "{groupData}" },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "memberCount": { "jsonPath": "memberCount", "from": "{groupData}" },
+        "imageUrl": {
+          "coalesce": [
+            { "jsonPath": "data.0.imageUrl", "from": "{groupIconData}" },
+            { "metaContent": "og:image" }
+          ]
+        }
+      },
+      "require": ["groupId"],
+      "emit": {
+        "mode": "viewing_group",
+        "groupTab": "{groupTab}",
+        "title": "{title}",
+        "details": "Viewing group",
+        "state": "{title}",
+        "memberCount": "{memberCount}",
+        "imageUrl": "{imageUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/groups/\\d+" },
+      "extract": {
+        "groupId": { "pathRegex": "^/groups/(\\d+)", "group": 1 },
+        "groupData": {
+          "fetchJson": {
+            "skipIfEmpty": ["groupId"],
+            "url": "https://groups.roblox.com/v1/groups/{groupId}",
+            "cacheKey": "rbx:group:{groupId}",
+            "ttlMs": 120000
+          }
+        },
+        "groupIconData": {
+          "fetchJson": {
+            "skipIfEmpty": ["groupId"],
+            "url": "https://thumbnails.roblox.com/v1/groups/icons?groupIds={groupId}&size=420x420&format=Png&isCircular=false",
+            "cacheKey": "rbx:groupicon:{groupId}",
+            "ttlMs": 300000
+          }
+        },
+        "title": {
+          "coalesce": [
+            { "jsonPath": "name", "from": "{groupData}" },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "memberCount": { "jsonPath": "memberCount", "from": "{groupData}" },
+        "imageUrl": {
+          "coalesce": [
+            { "jsonPath": "data.0.imageUrl", "from": "{groupIconData}" },
+            { "metaContent": "og:image" }
+          ]
+        }
+      },
+      "require": ["groupId"],
+      "emit": {
+        "mode": "viewing_group",
+        "title": "{title}",
+        "details": "Viewing group",
+        "state": "{title}",
+        "memberCount": "{memberCount}",
+        "imageUrl": "{imageUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/badges/\\d+" },
+      "extract": {
+        "badgeId": { "pathRegex": "^/badges/(\\d+)", "group": 1 },
+        "title": {
+          "coalesce": [
+            { "metaContent": "og:title" },
+            { "selectorText": "h1" }
+          ]
+        },
+        "imageUrl": { "metaContent": "og:image" }
+      },
+      "emit": {
+        "mode": "viewing_badge",
+        "title": "{title}",
+        "details": "Viewing badge",
+        "state": "{title}",
+        "imageUrl": "{imageUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/search/users" },
+      "extract": {
+        "searchQuery": {
+          "coalesce": [
+            { "urlParam": "keyword" },
+            { "selectorAttr": { "selector": "input[name=\"keyword\"]", "attr": "value" } }
+          ]
+        }
+      },
+      "require": ["searchQuery"],
+      "emit": {
+        "mode": "searching",
+        "searchType": "users",
+        "details": "Searching users for",
+        "state": "{searchQuery}",
+        "searchQuery": "{searchQuery}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/search/groups" },
+      "extract": {
+        "searchQuery": {
+          "coalesce": [
+            { "urlParam": "keyword" },
+            { "selectorAttr": { "selector": "input[name=\"keyword\"]", "attr": "value" } }
+          ]
+        }
+      },
+      "require": ["searchQuery"],
+      "emit": {
+        "mode": "searching",
+        "searchType": "groups",
+        "details": "Searching groups for",
+        "state": "{searchQuery}",
+        "searchQuery": "{searchQuery}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/search/library" },
+      "extract": {
+        "searchQuery": {
+          "coalesce": [
+            { "urlParam": "keyword" },
+            { "selectorAttr": { "selector": "input[name=\"keyword\"]", "attr": "value" } }
+          ]
+        }
+      },
+      "require": ["searchQuery"],
+      "emit": {
+        "mode": "searching",
+        "searchType": "catalog",
+        "details": "Searching catalog for",
+        "state": "{searchQuery}",
+        "searchQuery": "{searchQuery}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/users/friends" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Viewing friends",
+        "context": "Friends",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/my/avatar" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Editing avatar",
+        "context": "Avatar Editor",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/catalog/?$" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing catalog",
+        "context": "Catalog",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/discover" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Discovering experiences",
+        "context": "Discover",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/charts" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing charts",
+        "context": "Charts",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/premium" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Viewing Premium",
+        "context": "Premium",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/upgrades/robux" },
+          { "pathIncludes": "/giftcards" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "details": "Buying Robux",
+        "context": "Robux",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/develop" },
+      "emit": {
+        "mode": "browsing",
+        "details": "In Create",
+        "context": "Create",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/transactions" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Viewing transactions",
+        "context": "Transactions",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/?$" },
+          { "pathIncludes": "/home" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing Home",
+        "context": "Home",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "mode": "browsing",
+      "details": "Browsing Roblox",
+      "pageUrl": "{url}"
+    }
+  }
+}

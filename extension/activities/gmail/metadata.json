@@ -1,0 +1,19 @@
+{
+  "id": "gmail",
+  "name": "Gmail",
+  "description": "Shows composing, reading, or browsing inbox — not subjects or senders",
+  "category": "Productivity",
+  "icon": "✉️",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://mail.google.com/*",
+  "origins": [
+    "*://mail.google.com/*",
+    "*://mail.google.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Gmail",
+  "activityType": "PLAYING"
+}

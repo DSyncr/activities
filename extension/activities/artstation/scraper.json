@@ -1,0 +1,46 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/jobs"
+                               },
+                      "emit":  {
+                                   "mode":  "jobs",
+                                   "context":  "Browsing jobs",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/artwork"
+                               },
+                      "emit":  {
+                                   "mode":  "explore",
+                                   "context":  "Exploring art",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/learning/"
+                               },
+                      "emit":  {
+                                   "mode":  "learning",
+                                   "context":  "In ArtStation Learning",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

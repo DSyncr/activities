@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": {
+        "any": [
+          { "selectorExists": ["[data-call-ended='false']", "[jscontroller][data-video-call-state]"] },
+          { "selectorExists": ["[data-meeting-title]", "[jsname='DlgKpf']"] }
+        ]
+      },
+      "emit": { "mode": "call", "context": "In a video call", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[a-z]{3}-[a-z]{4}-[a-z]{3}" },
+      "emit": { "mode": "joining", "context": "Joining a call", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

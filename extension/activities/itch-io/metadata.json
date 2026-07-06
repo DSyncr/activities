@@ -1,0 +1,20 @@
+{
+  "id": "itch-io",
+  "name": "itch.io",
+  "description": "Shows viewing a game, browsing games or sales, jam, or devlog",
+  "category": "Gaming",
+  "icon": "🎮",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://itch.io/*",
+  "origins": [
+    "*://itch.io/*",
+    "*://itch.io",
+    "*://*.itch.io/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open itch.io",
+  "activityType": "WATCHING"
+}

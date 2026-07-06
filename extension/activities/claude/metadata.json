@@ -1,0 +1,19 @@
+{
+  "id": "claude",
+  "name": "Claude",
+  "description": "Shows in a conversation or starting a new chat — not prompts",
+  "category": "Productivity",
+  "icon": "🤖",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://claude.ai/*",
+  "origins": [
+    "*://claude.ai/*",
+    "*://claude.ai"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Claude",
+  "activityType": "PLAYING"
+}

@@ -1,0 +1,46 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/movies"
+                               },
+                      "emit":  {
+                                   "mode":  "movies",
+                                   "context":  "Browsing movies",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/tv"
+                               },
+                      "emit":  {
+                                   "mode":  "shows",
+                                   "context":  "Browsing TV shows",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/music"
+                               },
+                      "emit":  {
+                                   "mode":  "music",
+                                   "context":  "Browsing music",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

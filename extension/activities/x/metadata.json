@@ -1,0 +1,21 @@
+{
+  "id": "x",
+  "name": "X",
+  "description": "Shows profile name and handle, tweet text, search query and tab, and avatar",
+  "category": "Social",
+  "icon": "𝕏",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://x.com/*",
+  "origins": [
+    "*://x.com/*",
+    "*://x.com",
+    "*://twitter.com/*",
+    "*://twitter.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open on X",
+  "activityType": "WATCHING"
+}

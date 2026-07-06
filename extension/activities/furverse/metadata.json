@@ -1,0 +1,19 @@
+{
+  "id": "furverse",
+  "name": "Furverse",
+  "description": "Shows projects, team, blog, or privacy policy section",
+  "category": "Social",
+  "icon": "🐾",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://furverse.io/*",
+  "origins": [
+    "*://furverse.io/*",
+    "*://furverse.io"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Visit Furverse",
+  "activityType": "WATCHING"
+}

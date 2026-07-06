@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode", "state"] },
+  "rules": [
+    {
+      "when": { "pathRegex": "/-/issues/\\d+" },
+      "extract": { "state": { "pathRegex": "^(/[^/]+/[^/]+)/-/issues", "group": 1 } },
+      "emit": { "mode": "issue", "details": "Viewing an issue", "state": "{state}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/-/issues" },
+      "extract": { "state": { "pathRegex": "^(/[^/]+/[^/]+)/-/issues", "group": 1 } },
+      "emit": { "mode": "issues", "details": "Browsing issues", "state": "{state}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "/-/merge_requests/\\d+" },
+      "extract": { "state": { "pathRegex": "^(/[^/]+/[^/]+)/-/merge_requests", "group": 1 } },
+      "emit": { "mode": "mr", "details": "Viewing a merge request", "state": "{state}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/-/merge_requests" },
+      "extract": { "state": { "pathRegex": "^(/[^/]+/[^/]+)/-/merge_requests", "group": 1 } },
+      "emit": { "mode": "mrs", "details": "Browsing merge requests", "state": "{state}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/-/blob/" },
+      "extract": { "state": { "pathRegex": "^(/[^/]+/[^/]+)/-/blob", "group": 1 } },
+      "emit": { "mode": "file", "details": "Viewing a file", "state": "{state}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/-/pipelines" },
+      "extract": { "state": { "pathRegex": "^(/[^/]+/[^/]+)/-/pipelines", "group": 1 } },
+      "emit": { "mode": "pipelines", "details": "Viewing pipelines", "state": "{state}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/-/wikis" },
+      "extract": { "state": { "pathRegex": "^(/[^/]+/[^/]+)/-/wikis", "group": 1 } },
+      "emit": { "mode": "wiki", "details": "Reading the wiki", "state": "{state}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/?$" },
+      "extract": { "state": { "pathRegex": "^/([^/]+/[^/]+?)/?$", "group": 1 } },
+      "emit": { "mode": "repo", "details": "Viewing a project", "state": "{state}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/explore" },
+      "emit": { "mode": "explore", "details": "Exploring GitLab", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

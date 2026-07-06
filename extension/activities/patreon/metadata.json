@@ -1,0 +1,20 @@
+{
+  "id": "patreon",
+  "name": "Patreon",
+  "description": "Shows creator, post, collection, explore, or membership page",
+  "category": "Social",
+  "icon": "🎁",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://patreon.com/*",
+  "origins": [
+    "*://patreon.com/*",
+    "*://patreon.com",
+    "*://www.patreon.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Patreon",
+  "activityType": "WATCHING"
+}

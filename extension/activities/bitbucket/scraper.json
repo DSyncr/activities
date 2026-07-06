@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/issues/\\d+" },
+      "emit": { "mode": "issue", "context": "Viewing an issue", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/issues" },
+      "emit": { "mode": "issues", "context": "Browsing issues", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/pull-requests/\\d+" },
+      "emit": { "mode": "pr", "context": "Viewing a pull request", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/pull-requests" },
+      "emit": { "mode": "prs", "context": "Browsing pull requests", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/src" },
+      "emit": { "mode": "code", "context": "Browsing code", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/pipelines" },
+      "emit": { "mode": "pipelines", "context": "Viewing pipelines", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/?$" },
+      "emit": { "mode": "repo", "context": "Viewing a repository", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/?$" },
+      "emit": { "mode": "profile", "context": "Viewing a workspace", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

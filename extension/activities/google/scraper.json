@@ -1,0 +1,114 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": {
+    "compareFields": ["mode", "searchQuery", "context"]
+  },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/maps" },
+      "extract": {
+        "searchQuery": {
+          "coalesce": [
+            { "urlParam": "q" },
+            { "pathRegex": "/maps/search/([^/]+)" },
+            { "pathRegex": "/maps/place/([^/]+)" }
+          ]
+        }
+      },
+      "emit": {
+        "mode": "maps",
+        "context": "Using Google Maps",
+        "searchQuery": "{searchQuery}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "all": [
+          { "pathIncludes": "/search" },
+          { "searchParam": { "tbm": "isch" } }
+        ]
+      },
+      "extract": {
+        "searchQuery": { "urlParam": "q" }
+      },
+      "emit": {
+        "mode": "images",
+        "context": "Browsing Google Images",
+        "searchQuery": "{searchQuery}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/search" },
+      "extract": {
+        "searchQuery": { "urlParam": "q" }
+      },
+      "emit": {
+        "mode": "search",
+        "context": "Searching",
+        "searchQuery": "{searchQuery}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/imgres" },
+      "emit": {
+        "mode": "images",
+        "context": "Viewing an image",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/imghp" },
+      "emit": {
+        "mode": "images",
+        "context": "Browsing Google Images",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/mail" },
+      "emit": {
+        "mode": "gmail",
+        "context": "Using Gmail",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/travel" },
+      "emit": {
+        "mode": "travel",
+        "context": "Browsing Google Travel",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/finance" },
+      "emit": {
+        "mode": "finance",
+        "context": "Browsing Google Finance",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/news" },
+      "extract": {
+        "searchQuery": { "urlParam": "q" }
+      },
+      "emit": {
+        "mode": "news",
+        "context": "Browsing Google News",
+        "searchQuery": "{searchQuery}",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "browsing": true,
+      "pageUrl": "{url}"
+    }
+  }
+}

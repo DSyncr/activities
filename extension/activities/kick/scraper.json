@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode", "streamer"] },
+  "rules": [
+    {
+      "when": {
+        "any": [
+          { "selectorExists": ["video.vjs-tech", "video[class*='VideoPlayer']"] },
+          { "selectorExists": ["[data-testid='video-player']", ".kick-video-player"] }
+        ]
+      },
+      "extract": {
+        "streamer": {
+          "coalesce": [
+            { "pathRegex": "^/([^/?#]+)/?$", "group": 1 },
+            { "literal": "" }
+          ]
+        }
+      },
+      "emit": { "mode": "watching", "streamer": "{streamer}", "context": "Watching a stream", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/category/" },
+      "emit": { "mode": "browse_cat", "context": "Browsing a category", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/clips/" },
+      "emit": { "mode": "clips", "context": "Watching clips", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

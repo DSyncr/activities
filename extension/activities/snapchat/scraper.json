@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "pollMs": 5000,
+  "changeDetection": {
+    "compareFields": ["mode"]
+  },
+  "rules": [
+    {
+      "when": {
+        "any": [
+          { "selectorExists": ["[data-testid='chat-message-send-button']"] },
+          { "selectorExists": ["[data-testid='chat-view']"] }
+        ]
+      },
+      "emit": { "mode": "chatting", "context": "In a conversation", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

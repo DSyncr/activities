@@ -1,0 +1,20 @@
+{
+  "id": "stackoverflow",
+  "name": "Stack Overflow",
+  "description": "Shows question, asking, tags, or profile page",
+  "category": "Development",
+  "icon": "💬",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://stackoverflow.com/*",
+  "origins": [
+    "*://stackoverflow.com/*",
+    "*://stackoverflow.com",
+    "*://*.stackexchange.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Stack Overflow",
+  "activityType": "WATCHING"
+}

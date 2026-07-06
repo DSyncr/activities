@@ -1,0 +1,23 @@
+{
+  "id": "twitch",
+  "name": "Twitch",
+  "description": "Shows stream, VOD, or clip title, channel, game, thumbnail, and playback progress",
+  "category": "Streaming",
+  "icon": "📺",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://www.twitch.tv/*",
+  "origins": [
+    "*://www.twitch.tv/*",
+    "*://www.twitch.tv",
+    "*://twitch.tv/*",
+    "*://twitch.tv",
+    "*://clips.twitch.tv/*",
+    "*://clips.twitch.tv"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Watch on Twitch",
+  "activityType": "WATCHING"
+}

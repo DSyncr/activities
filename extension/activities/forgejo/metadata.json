@@ -1,0 +1,22 @@
+{
+  "id": "forgejo",
+  "name": "Forgejo",
+  "description": "Shows issue, pull request, code, repo, or profile mode — not repo names",
+  "category": "Development",
+  "icon": "🦭",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://*/forgejo/*",
+  "origins": [
+    "*://*/forgejo/*",
+    "*://forgejo.*/*",
+    "*://*/gitea/*",
+    "*://gitea.*/*",
+    "*://git.*/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Forgejo",
+  "activityType": "WATCHING"
+}

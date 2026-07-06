@@ -1,0 +1,21 @@
+{
+  "id": "rocket-chat",
+  "name": "Rocket.Chat",
+  "description": "Shows in a channel or using Rocket.Chat — not channel names",
+  "category": "Productivity",
+  "icon": "🚀",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://cloud.rocket.chat/*",
+  "origins": [
+    "*://cloud.rocket.chat/*",
+    "*://cloud.rocket.chat",
+    "*://open.rocket.chat/*",
+    "*://open.rocket.chat"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Rocket.Chat",
+  "activityType": "PLAYING"
+}

@@ -1,0 +1,56 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/review/list/"
+                               },
+                      "emit":  {
+                                   "mode":  "shelf",
+                                   "context":  "Viewing a shelf",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/author/show/"
+                               },
+                      "emit":  {
+                                   "mode":  "author",
+                                   "context":  "Viewing an author",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/search"
+                               },
+                      "emit":  {
+                                   "mode":  "search",
+                                   "context":  "Searching",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/list/"
+                               },
+                      "emit":  {
+                                   "mode":  "lists",
+                                   "context":  "Browsing lists",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

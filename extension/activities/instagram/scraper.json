@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/direct/" },
+      "emit": { "mode": "dm", "context": "In direct messages", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/stories/" },
+      "emit": { "mode": "stories", "context": "Watching stories", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/reels/" },
+      "emit": { "mode": "reels", "context": "Watching Reels", "pageUrl": "{url}" }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/p/" },
+          { "pathRegex": "^/reel/" }
+        ]
+      },
+      "emit": { "mode": "post", "context": "Viewing a post", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/explore/" },
+      "emit": { "mode": "explore", "context": "Browsing Explore", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

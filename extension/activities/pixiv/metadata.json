@@ -1,0 +1,20 @@
+{
+  "id": "pixiv",
+  "name": "Pixiv",
+  "description": "Shows artwork, profile, rankings, or novel page",
+  "category": "Social",
+  "icon": "🎨",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://pixiv.net/*",
+  "origins": [
+    "*://pixiv.net/*",
+    "*://pixiv.net",
+    "*://www.pixiv.net/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Pixiv",
+  "activityType": "WATCHING"
+}

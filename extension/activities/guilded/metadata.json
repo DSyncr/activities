@@ -1,0 +1,20 @@
+{
+  "id": "guilded",
+  "name": "Guilded",
+  "description": "Shows in a channel, DM, or server — not server or channel names",
+  "category": "Social",
+  "icon": "🏆",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://guilded.gg/*",
+  "origins": [
+    "*://guilded.gg/*",
+    "*://guilded.gg",
+    "*://www.guilded.gg/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Guilded",
+  "activityType": "PLAYING"
+}

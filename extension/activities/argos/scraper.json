@@ -1,0 +1,268 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "changeDetection": {
+    "alwaysSendOn": ["mode", "browsingContext", "context"],
+    "compareFields": ["mode", "browsingContext", "context", "categoryLabel", "productName", "searchQuery"]
+  },
+  "rules": [
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/basket" },
+          { "pathIncludes": "/cart" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Basket",
+        "context": "Viewing basket",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/wishlist" },
+          { "pathIncludes": "/wish-list" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Wishlist",
+        "context": "Viewing wishlist",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/my-account/orders" },
+          { "pathIncludes": "/order-tracking" },
+          { "pathIncludes": "/orders" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Orders",
+        "context": "Viewing orders",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/my-account" },
+          { "pathIncludes": "/account" },
+          { "pathIncludes": "/login" },
+          { "pathIncludes": "/register" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Account",
+        "context": "Viewing account",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/store-locator" },
+          { "pathIncludes": "/find-a-store" },
+          { "pathIncludes": "/stores" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Stores",
+        "context": "Finding a store",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/help" },
+          { "pathIncludes": "/customer-services" },
+          { "pathIncludes": "/contact-us" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Help",
+        "context": "Browsing help",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/argos-plus" },
+          { "pathIncludes": "/argospay" },
+          { "pathIncludes": "/credit" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Argos Pay",
+        "context": "Browsing payment options",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/clearance" },
+          { "pathIncludes": "/sale" },
+          { "pathIncludes": "/offers" },
+          { "pathIncludes": "/deals" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Offers",
+        "context": "Browsing offers",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/brands" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Brands",
+        "context": "Browsing brands",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "/product/\\d+" },
+      "extract": {
+        "productName": {
+          "coalesce": [
+            { "selectorText": "h1[data-test='component-heading']" },
+            { "selectorText": "[data-test='product-title']" },
+            { "selectorText": "h1[itemprop='name']" },
+            { "metaContent": "og:title" }
+          ]
+        },
+        "productImage": {
+          "coalesce": [
+            { "metaContent": "og:image" },
+            { "selectorAttr": { "selector": "[data-test='product-image'] img", "attr": "src" } },
+            { "selectorAttr": { "selector": "img[itemprop='image']", "attr": "src" } },
+            { "selectorAttr": { "selector": "[data-test='pdp-image-gallery'] img", "attr": "src" } }
+          ]
+        },
+        "productPrice": {
+          "coalesce": [
+            { "selectorText": "[data-test='product-price']" },
+            { "selectorText": "[data-test='price']" },
+            { "selectorText": "p[data-test='current-price']" },
+            { "selectorText": "[itemprop='price']" }
+          ]
+        }
+      },
+      "emit": {
+        "mode": "viewing_product",
+        "context": "Viewing a product",
+        "productName": "{productName}",
+        "productImage": "{productImage}",
+        "productPrice": "{productPrice}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/search" },
+      "extract": {
+        "searchQuery": {
+          "coalesce": [
+            { "urlParam": "searchTerm" },
+            { "urlParam": "q" }
+          ]
+        }
+      },
+      "emit": {
+        "mode": "search",
+        "context": "Searching for items",
+        "searchQuery": "{searchQuery}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/browse" },
+      "extract": {
+        "leafSlug": { "pathRegex": "/browse/(?:[^/]+/)*([^/]+)/c:\\d+", "group": 1 },
+        "deptSlug": { "pathRegex": "/browse/([^/]+)", "group": 1 },
+        "categoryLabel": {
+          "coalesce": [
+            {
+              "regexReplace": {
+                "source": "{leafSlug}",
+                "pattern": "-",
+                "replacement": " "
+              }
+            },
+            {
+              "regexReplace": {
+                "source": "{deptSlug}",
+                "pattern": "-",
+                "replacement": " "
+              }
+            }
+          ]
+        }
+      },
+      "require": ["categoryLabel"],
+      "emit": {
+        "mode": "viewing_category",
+        "categoryLabel": "{categoryLabel}",
+        "context": "Viewing category",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/listing" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Listings",
+        "context": "Browsing items",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/?$" },
+          { "pathIncludes": "/homepage" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Home",
+        "context": "Browsing home",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "mode": "browsing",
+      "browsing": true,
+      "browsingContext": "Argos",
+      "context": "Browsing Argos",
+      "pageUrl": "{url}"
+    }
+  }
+}

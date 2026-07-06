@@ -1,0 +1,19 @@
+{
+  "id": "grok",
+  "name": "Grok",
+  "description": "Shows chatting with Grok or browsing — not conversation content",
+  "category": "Productivity",
+  "icon": "🤖",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://grok.com/*",
+  "origins": [
+    "*://grok.com/*",
+    "*://grok.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Grok",
+  "activityType": "PLAYING"
+}

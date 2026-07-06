@@ -1,0 +1,20 @@
+{
+  "id": "notion",
+  "name": "Notion",
+  "description": "Shows editing a page — not page titles or content",
+  "category": "Productivity",
+  "icon": "📝",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://www.notion.so/*",
+  "origins": [
+    "*://www.notion.so/*",
+    "*://notion.so/*",
+    "*://notion.so"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Notion",
+  "activityType": "PLAYING"
+}

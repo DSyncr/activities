@@ -1,0 +1,19 @@
+{
+  "id": "linear",
+  "name": "Linear",
+  "description": "Shows viewing an issue, project, or inbox — not issue or project names",
+  "category": "Productivity",
+  "icon": "📋",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://linear.app/*",
+  "origins": [
+    "*://linear.app/*",
+    "*://linear.app"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Linear",
+  "activityType": "PLAYING"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "bluesky",
+  "name": "Bluesky",
+  "description": "Shows profile name, handle, bio, post text, likes, search query, and avatar",
+  "category": "Social",
+  "icon": "🦋",
+  "logo": "logo.png",
+  "version": "2.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://bsky.app/*",
+  "origins": [
+    "*://bsky.app/*",
+    "*://bsky.app"
+  ],
+  "fetchOrigins": [
+    "https://public.api.bsky.app"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Bluesky",
+  "activityType": "WATCHING"
+}

@@ -1,0 +1,56 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/practice"
+                               },
+                      "emit":  {
+                                   "mode":  "practice",
+                                   "context":  "Practicing",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/story/"
+                               },
+                      "emit":  {
+                                   "mode":  "story",
+                                   "context":  "Reading a story",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/leaderboard"
+                               },
+                      "emit":  {
+                                   "mode":  "leaderboard",
+                                   "context":  "Viewing leaderboard",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/profile/"
+                               },
+                      "emit":  {
+                                   "mode":  "profile",
+                                   "context":  "Viewing a profile",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

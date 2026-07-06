@@ -1,0 +1,22 @@
+{
+  "id": "netflix",
+  "name": "Netflix",
+  "description": "Shows title, season and episode, synopsis, thumbnail, and playback progress",
+  "category": "Streaming",
+  "icon": "🎬",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://www.netflix.com/*",
+  "origins": [
+    "*://www.netflix.com/*",
+    "*://www.netflix.com"
+  ],
+  "fetchOrigins": [
+    "https://www.netflix.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Watch on Netflix",
+  "activityType": "WATCHING"
+}

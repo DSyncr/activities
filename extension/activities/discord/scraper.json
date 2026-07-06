@@ -1,0 +1,108 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": {
+    "compareFields": ["mode", "devSection"]
+  },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/developers/embed" },
+      "emit": {
+        "mode": "dev_embed",
+        "context": "Using the embed sandbox",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/developers/applications/?$" },
+      "emit": {
+        "mode": "dev_apps",
+        "context": "Viewing applications",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "/developers/applications/\\d+/([^/?#]+)" },
+      "extract": {
+        "devSection": {
+          "pathRegex": "/developers/applications/\\d+/([^/?#]+)",
+          "group": 1
+        }
+      },
+      "emit": {
+        "mode": "dev_app_section",
+        "devSection": "{devSection}",
+        "context": "Editing an application",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "/developers/applications/\\d+" },
+      "emit": {
+        "mode": "dev_app",
+        "context": "Viewing an application",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/developers/teams" },
+      "emit": {
+        "mode": "dev_teams",
+        "context": "Managing teams",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/developers/active-developer" },
+      "emit": {
+        "mode": "dev_active",
+        "context": "Active Developer program",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/developers" },
+      "emit": {
+        "mode": "dev_portal",
+        "context": "Browsing Developer Portal",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/channels/@me/" },
+      "emit": { "mode": "dm", "context": "In a direct message", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/channels/@me$" },
+      "emit": { "mode": "dm_home", "context": "Viewing direct messages", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/channels/\\d+/\\d+" },
+      "emit": { "mode": "server", "context": "In a server", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/channels/" },
+      "emit": { "mode": "server_home", "context": "Browsing a server", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/store" },
+      "emit": { "mode": "store", "context": "Browsing the shop", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/nitro" },
+      "emit": { "mode": "nitro", "context": "Browsing Nitro", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/?$" },
+      "emit": { "mode": "home", "context": "Browsing Discord", "pageUrl": "{url}" }
+    }
+  ],
+  "default": {
+    "emit": {
+      "mode": "browsing",
+      "browsing": true,
+      "context": "Browsing Discord",
+      "pageUrl": "{url}"
+    }
+  }
+}

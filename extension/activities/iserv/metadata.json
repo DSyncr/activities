@@ -1,0 +1,20 @@
+{
+  "id": "iserv",
+  "name": "IServ",
+  "description": "Shows mail, files, exercises, tasks, messenger, calendar, or admin section",
+  "category": "Productivity",
+  "icon": "🏫",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://*/iserv/*",
+  "origins": [
+    "*://*/iserv/*",
+    "*://*.iserv.de/*",
+    "*://*.iserv.de"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open IServ",
+  "activityType": "PLAYING"
+}

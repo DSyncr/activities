@@ -1,0 +1,36 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/workspaces/"
+                               },
+                      "emit":  {
+                                   "mode":  "workspace",
+                                   "context":  "In a workspace",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/docs/"
+                               },
+                      "emit":  {
+                                   "mode":  "docs",
+                                   "context":  "In a doc",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

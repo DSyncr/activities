@@ -1,0 +1,664 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "changeDetection": {
+    "alwaysSendOn": ["mode", "browsingContext", "searchQuery", "hubSection", "profileTab"],
+    "compareFields": ["mode", "title", "details", "state", "profileName", "imageUrl", "avatarUrl"]
+  },
+  "profiles": [
+    {
+      "id": "store",
+      "when": { "hostnameIncludes": "store.steampowered.com" },
+      "rules": [
+        {
+          "when": { "pathIncludes": "/search" },
+          "extract": {
+            "searchQuery": {
+              "coalesce": [
+                { "urlParam": "term" },
+                { "selectorAttr": { "selector": "#term", "attr": "value" } },
+                { "selectorAttr": { "selector": "input[name=\"term\"]", "attr": "value" } }
+              ]
+            }
+          },
+          "require": ["searchQuery"],
+          "emit": {
+            "mode": "search",
+            "details": "Searching the store",
+            "state": "{searchQuery}",
+            "searchQuery": "{searchQuery}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/cart" },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Cart",
+            "details": "Viewing cart",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/account" },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Account",
+            "details": "Viewing account",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/points/shop" },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Points Shop",
+            "details": "Browsing the Points Shop",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/wishlist" },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Wishlist",
+            "details": "Viewing wishlist",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/news/view/" },
+          "extract": {
+            "title": {
+              "coalesce": [
+                { "selectorText": ".posttitle" },
+                { "selectorText": "#appHubAppName" },
+                { "metaContent": "og:title" }
+              ]
+            },
+            "imageUrl": {
+              "coalesce": [
+                { "metaContent": "og:image" },
+                { "selectorAttr": { "selector": ".game_header_image_full", "attr": "src", "stripQuery": true } }
+              ]
+            }
+          },
+          "require": ["title"],
+          "emit": {
+            "mode": "viewing_news",
+            "title": "{title}",
+            "details": "Reading Steam news",
+            "state": "{title}",
+            "imageUrl": "{imageUrl}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/news/" },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "News",
+            "details": "Browsing Steam news",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/curator/" },
+          "extract": {
+            "title": {
+              "coalesce": [
+                { "selectorText": ".curator_name" },
+                { "selectorText": "h1" },
+                { "metaContent": "og:title" }
+              ]
+            },
+            "imageUrl": { "metaContent": "og:image" }
+          },
+          "emit": {
+            "mode": "viewing_curator",
+            "title": "{title}",
+            "details": "Viewing curator",
+            "state": "{title}",
+            "imageUrl": "{imageUrl}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/developer/" },
+          "extract": {
+            "title": {
+              "coalesce": [
+                { "selectorText": ".highlighted_text" },
+                { "selectorText": "h1" },
+                { "metaContent": "og:title" }
+              ]
+            },
+            "imageUrl": { "metaContent": "og:image" }
+          },
+          "emit": {
+            "mode": "viewing_developer",
+            "title": "{title}",
+            "details": "Viewing developer",
+            "state": "{title}",
+            "imageUrl": "{imageUrl}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/publisher/" },
+          "extract": {
+            "title": {
+              "coalesce": [
+                { "selectorText": ".highlighted_text" },
+                { "selectorText": "h1" },
+                { "metaContent": "og:title" }
+              ]
+            },
+            "imageUrl": { "metaContent": "og:image" }
+          },
+          "emit": {
+            "mode": "viewing_publisher",
+            "title": "{title}",
+            "details": "Viewing publisher",
+            "state": "{title}",
+            "imageUrl": "{imageUrl}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/franchise/" },
+          "extract": {
+            "title": {
+              "coalesce": [
+                { "selectorText": ".highlighted_text" },
+                { "selectorText": "h1" },
+                { "metaContent": "og:title" }
+              ]
+            },
+            "imageUrl": { "metaContent": "og:image" }
+          },
+          "emit": {
+            "mode": "viewing_franchise",
+            "title": "{title}",
+            "details": "Viewing franchise",
+            "state": "{title}",
+            "imageUrl": "{imageUrl}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": {
+            "any": [
+              { "pathIncludes": "/bundle/" },
+              { "pathIncludes": "/sub/" }
+            ]
+          },
+          "extract": {
+            "title": {
+              "coalesce": [
+                { "selectorText": ".game_title_area .game_title" },
+                { "selectorText": ".apphub_AppName" },
+                { "selectorText": "h2.pageheader" },
+                { "metaContent": "og:title" }
+              ]
+            },
+            "imageUrl": {
+              "coalesce": [
+                { "selectorAttr": { "selector": ".game_header_image_full", "attr": "src", "stripQuery": true } },
+                { "metaContent": "og:image" }
+              ]
+            }
+          },
+          "require": ["title"],
+          "emit": {
+            "mode": "viewing_package",
+            "title": "{title}",
+            "details": "Viewing package",
+            "state": "{title}",
+            "imageUrl": "{imageUrl}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": {
+            "any": [
+              { "pathIncludes": "/genre/" },
+              { "pathIncludes": "/tags/" },
+              { "pathIncludes": "/category/" }
+            ]
+          },
+          "extract": {
+            "browseLabel": {
+              "coalesce": [
+                { "selectorText": "h2.pageheader" },
+                { "selectorText": ".title" },
+                { "selectorText": "h1" }
+              ]
+            }
+          },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Store browse",
+            "details": "Browsing the store",
+            "state": "{browseLabel}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": {
+            "any": [
+              { "pathIncludes": "/recommended/" },
+              { "pathIncludes": "/sale/" },
+              { "pathIncludes": "/specials" },
+              { "pathIncludes": "/demos" },
+              { "pathIncludes": "/earlyaccess" },
+              { "pathIncludes": "/freestuff" },
+              { "pathIncludes": "/greatondeck" },
+              { "pathIncludes": "/labs" },
+              { "pathIncludes": "/updates/" }
+            ]
+          },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Store",
+            "details": "Browsing the store",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathRegex": "/app/(\\d+)" },
+          "extract": {
+            "appId": { "pathRegex": "/app/(\\d+)", "group": 1 },
+            "titleRaw": { "metaContent": "og:title" },
+            "title": {
+              "coalesce": [
+                { "selectorText": ".apphub_AppName" },
+                { "selectorText": "#appHubAppName" },
+                {
+                  "regexReplace": {
+                    "source": "{titleRaw}",
+                    "pattern": "\\s+on Steam$",
+                    "replacement": "",
+                    "flags": "i"
+                  }
+                },
+                { "title": {} }
+              ]
+            },
+            "imageUrl": {
+              "coalesce": [
+                { "selectorAttr": { "selector": ".game_header_image_full", "attr": "src", "stripQuery": true } },
+                { "selectorAttr": { "selector": ".game_header_image_ctn img", "attr": "src", "stripQuery": true } },
+                { "metaContent": "og:image" }
+              ]
+            }
+          },
+          "require": ["title"],
+          "emit": {
+            "mode": "viewing_game",
+            "title": "{title}",
+            "details": "Viewing game",
+            "state": "{title}",
+            "appId": "{appId}",
+            "imageUrl": "{imageUrl}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathRegex": "^/?$" },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Store",
+            "details": "Browsing the Steam store",
+            "pageUrl": "{url}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "when": { "hostnameIncludes": "steamcommunity.com" },
+      "rules": [
+        {
+          "when": { "pathRegex": "/market/listings/\\d+/" },
+          "extract": {
+            "marketItem": {
+              "coalesce": [
+                { "selectorText": "#largeiteminfo_item_name" },
+                { "selectorText": ".market_listing_item_name" },
+                { "metaContent": "og:title" }
+              ]
+            },
+            "imageUrl": {
+              "coalesce": [
+                { "selectorAttr": { "selector": "#largeiteminfo_item_icon img", "attr": "src", "stripQuery": true } },
+                { "metaContent": "og:image" }
+              ]
+            }
+          },
+          "require": ["marketItem"],
+          "emit": {
+            "mode": "viewing_market_item",
+            "title": "{marketItem}",
+            "details": "Viewing market listing",
+            "state": "{marketItem}",
+            "imageUrl": "{imageUrl}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/market/" },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Community Market",
+            "details": "Browsing the Community Market",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": {
+            "any": [
+              { "pathIncludes": "/sharedfiles/filedetails/" },
+              { "pathIncludes": "/sharedfiles/workshopitemdetails/" }
+            ]
+          },
+          "extract": {
+            "title": {
+              "coalesce": [
+                { "selectorText": ".workshopItemTitle" },
+                { "selectorText": "#sharedfiles_content .workshopItemTitle" },
+                { "metaContent": "og:title" }
+              ]
+            },
+            "imageUrl": {
+              "coalesce": [
+                { "selectorAttr": { "selector": "#previewImageMain", "attr": "src", "stripQuery": true } },
+                { "metaContent": "og:image" }
+              ]
+            }
+          },
+          "require": ["title"],
+          "emit": {
+            "mode": "viewing_workshop",
+            "title": "{title}",
+            "details": "Viewing Workshop item",
+            "state": "{title}",
+            "imageUrl": "{imageUrl}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/groups/" },
+          "extract": {
+            "title": {
+              "coalesce": [
+                { "selectorText": ".pageheader" },
+                { "selectorText": "h1" },
+                { "metaContent": "og:title" }
+              ]
+            },
+            "imageUrl": { "metaContent": "og:image" }
+          },
+          "emit": {
+            "mode": "viewing_group",
+            "title": "{title}",
+            "details": "Viewing Steam group",
+            "state": "{title}",
+            "imageUrl": "{imageUrl}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathRegex": "/app/(\\d+)/([^/?#]+)" },
+          "extract": {
+            "appId": { "pathRegex": "/app/(\\d+)", "group": 1 },
+            "hubSection": { "pathRegex": "/app/\\d+/([^/?#]+)", "group": 1 },
+            "title": {
+              "coalesce": [
+                { "selectorText": ".apphub_AppName" },
+                { "selectorText": "#appHubAppName" },
+                { "metaContent": "og:title" }
+              ]
+            },
+            "imageUrl": {
+              "coalesce": [
+                { "selectorAttr": { "selector": ".apphub_AppIcon img", "attr": "src", "stripQuery": true } },
+                { "metaContent": "og:image" }
+              ]
+            }
+          },
+          "require": ["title"],
+          "emit": {
+            "mode": "community_hub",
+            "title": "{title}",
+            "details": "Viewing {title}",
+            "state": "{hubSection}",
+            "hubSection": "{hubSection}",
+            "appId": "{appId}",
+            "imageUrl": "{imageUrl}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathRegex": "/app/(\\d+)" },
+          "extract": {
+            "appId": { "pathRegex": "/app/(\\d+)", "group": 1 },
+            "title": {
+              "coalesce": [
+                { "selectorText": ".apphub_AppName" },
+                { "selectorText": "#appHubAppName" },
+                { "metaContent": "og:title" }
+              ]
+            },
+            "imageUrl": {
+              "coalesce": [
+                { "selectorAttr": { "selector": ".apphub_AppIcon img", "attr": "src", "stripQuery": true } },
+                { "metaContent": "og:image" }
+              ]
+            }
+          },
+          "require": ["title"],
+          "emit": {
+            "mode": "community_hub",
+            "title": "{title}",
+            "details": "Viewing community hub",
+            "state": "{title}",
+            "appId": "{appId}",
+            "imageUrl": "{imageUrl}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": {
+            "any": [
+              { "pathRegex": "/profiles/\\d+" },
+              { "pathRegex": "/id/[^/]+" }
+            ]
+          },
+          "extract": {
+            "profileName": {
+              "coalesce": [
+                { "selectorText": ".actual_persona_name" },
+                { "selectorText": "span.actual_persona" },
+                { "selectorText": ".profile_header_name" },
+                { "pathRegex": "^/id/([^/]+)", "group": 1 },
+                { "pathRegex": "^/profiles/(\\d+)", "group": 1 }
+              ]
+            },
+            "profileTab": {
+              "coalesce": [
+                { "pathRegex": "^/id/[^/]+/([^/?#]+)", "group": 1 },
+                { "pathRegex": "^/profiles/\\d+/([^/?#]+)", "group": 1 },
+                { "literal": "profile" }
+              ]
+            },
+            "avatarUrl": {
+              "coalesce": [
+                { "selectorAttr": { "selector": ".playerAvatar img", "attr": "src", "stripQuery": true } },
+                { "selectorAttr": { "selector": ".profile_header_size img", "attr": "src", "stripQuery": true } },
+                { "metaContent": "og:image" }
+              ]
+            }
+          },
+          "require": ["profileName"],
+          "emit": {
+            "mode": "viewing_profile",
+            "profileName": "{profileName}",
+            "profileTab": "{profileTab}",
+            "details": "Viewing profile",
+            "state": "{profileName}",
+            "avatarUrl": "{avatarUrl}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/search/users/" },
+          "extract": {
+            "searchQuery": {
+              "coalesce": [
+                { "urlParam": "text" },
+                { "selectorAttr": { "selector": "input[name=\"searchtext\"]", "attr": "value" } }
+              ]
+            }
+          },
+          "require": ["searchQuery"],
+          "emit": {
+            "mode": "search",
+            "details": "Searching for users",
+            "state": "{searchQuery}",
+            "searchQuery": "{searchQuery}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/discussions/" },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Discussions",
+            "details": "Browsing discussions",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/chat/" },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Chat",
+            "details": "In Steam chat",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/broadcast/watch" },
+          "extract": {
+            "title": {
+              "coalesce": [
+                { "selectorText": ".BroadcastTitle" },
+                { "metaContent": "og:title" }
+              ]
+            },
+            "imageUrl": { "metaContent": "og:image" }
+          },
+          "emit": {
+            "mode": "watching_broadcast",
+            "title": "{title}",
+            "details": "Watching broadcast",
+            "state": "{title}",
+            "imageUrl": "{imageUrl}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathRegex": "^/?$" },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Community",
+            "details": "Browsing Steam Community",
+            "pageUrl": "{url}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "steampowered",
+      "when": { "hostnameIncludes": "steampowered.com" },
+      "rules": [
+        {
+          "when": { "hostnameIncludes": "help.steampowered.com" },
+          "extract": {
+            "helpTopic": {
+              "coalesce": [
+                { "selectorText": "h1" },
+                { "title": {} }
+              ]
+            }
+          },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Help",
+            "details": "Browsing Steam Support",
+            "state": "{helpTopic}",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "hostnameIncludes": "checkout.steampowered.com" },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Checkout",
+            "details": "Checking out on Steam",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": {
+            "any": [
+              { "hostnameIncludes": "login.steampowered.com" },
+              { "pathIncludes": "/login" }
+            ]
+          },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Login",
+            "details": "Logging in to Steam",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathRegex": "^/?$" },
+          "emit": {
+            "mode": "browsing",
+            "browsing": true,
+            "browsingContext": "Steam",
+            "details": "Browsing Steam",
+            "pageUrl": "{url}"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "emit": {
+      "mode": "browsing",
+      "browsing": true,
+      "browsingContext": "Steam",
+      "details": "Browsing Steam",
+      "pageUrl": "{url}"
+    }
+  }
+}

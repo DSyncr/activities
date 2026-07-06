@@ -1,0 +1,56 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/games"
+                               },
+                      "emit":  {
+                                   "mode":  "browse",
+                                   "context":  "Browsing games",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/sale"
+                               },
+                      "emit":  {
+                                   "mode":  "sale",
+                                   "context":  "Browsing sales",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/jams"
+                               },
+                      "emit":  {
+                                   "mode":  "jams",
+                                   "context":  "In a game jam",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/devlog"
+                               },
+                      "emit":  {
+                                   "mode":  "devlog",
+                                   "context":  "Reading a devlog",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

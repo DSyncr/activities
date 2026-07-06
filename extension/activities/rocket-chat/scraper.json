@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "profiles": [
+    {
+      "id": "rocketchat-instance",
+      "when": {
+        "any": [
+          { "selectorExists": ["meta[name='application-name'][content='Rocket.Chat']"] },
+          { "selectorExists": ["#rocketchat-root"] }
+        ]
+      },
+      "rules": [
+        {
+          "when": {
+            "any": [
+              { "selectorExists": ["[data-qa-type='message-container']"] },
+              { "selectorExists": [".rc-room-messages", ".messages-container"] }
+            ]
+          },
+          "emit": { "mode": "channel", "context": "In a channel", "pageUrl": "{url}" }
+        }
+      ],
+      "default": { "emit": { "mode": "using", "context": "Using Rocket.Chat", "pageUrl": "{url}" } }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

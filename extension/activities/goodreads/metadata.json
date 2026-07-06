@@ -1,0 +1,20 @@
+{
+  "id": "goodreads",
+  "name": "Goodreads",
+  "description": "Shows book, shelf, author, search, or lists page — not book titles",
+  "category": "Reading",
+  "icon": "📚",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://goodreads.com/*",
+  "origins": [
+    "*://goodreads.com/*",
+    "*://goodreads.com",
+    "*://www.goodreads.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Goodreads",
+  "activityType": "WATCHING"
+}

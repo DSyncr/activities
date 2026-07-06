@@ -1,0 +1,20 @@
+{
+  "id": "coursera",
+  "name": "Coursera",
+  "description": "Shows lecture, quiz, assignment, course, or degrees page",
+  "category": "Education",
+  "icon": "🎓",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://coursera.org/*",
+  "origins": [
+    "*://coursera.org/*",
+    "*://coursera.org",
+    "*://www.coursera.org/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Coursera",
+  "activityType": "WATCHING"
+}

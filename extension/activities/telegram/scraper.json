@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": {
+    "compareFields": ["mode"]
+  },
+  "rules": [
+    {
+      "when": {
+        "any": [
+          { "selectorExists": [".messages-layout"] },
+          { "selectorExists": [".chat-input-wrapper", ".reply-wrapper"] },
+          { "selectorExists": ["#column-right .messages-container"] }
+        ]
+      },
+      "emit": { "mode": "chatting", "context": "In a conversation", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

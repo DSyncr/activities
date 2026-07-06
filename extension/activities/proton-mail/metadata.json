@@ -1,0 +1,22 @@
+{
+  "id": "proton-mail",
+  "name": "Proton Mail",
+  "description": "Shows composing, reading, or browsing inbox — not subjects or senders",
+  "category": "Productivity",
+  "icon": "✉️",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://mail.proton.me/*",
+  "origins": [
+    "*://mail.proton.me/*",
+    "*://mail.proton.me",
+    "*://mail.protonmail.com/*",
+    "*://mail.protonmail.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "minExtensionVersion": "1.0.17",
+  "buttonLabel": "Open Proton Mail",
+  "activityType": "WATCHING"
+}

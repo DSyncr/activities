@@ -1,0 +1,20 @@
+{
+  "id": "threads",
+  "name": "Threads",
+  "description": "Shows viewing a thread or searching — not handles or post content",
+  "category": "Social",
+  "icon": "🧵",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://www.threads.net/*",
+  "origins": [
+    "*://www.threads.net/*",
+    "*://threads.net/*",
+    "*://threads.net"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Threads",
+  "activityType": "WATCHING"
+}

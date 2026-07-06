@@ -1,0 +1,25 @@
+{
+  "id": "m365",
+  "name": "Microsoft 365",
+  "description": "Shows Word, Excel, PowerPoint, or OneNote — not document names",
+  "category": "Productivity",
+  "icon": "💼",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://microsoft365.com/*",
+  "origins": [
+    "*://microsoft365.com/*",
+    "*://microsoft365.com",
+    "*://www.office.com/*",
+    "*://www.office.com",
+    "*://word.office.com/*",
+    "*://excel.office.com/*",
+    "*://powerpoint.office.com/*",
+    "*://onenote.office.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Microsoft 365",
+  "activityType": "PLAYING"
+}

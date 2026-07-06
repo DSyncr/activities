@@ -1,0 +1,74 @@
+{
+  "id": "chatgpt",
+  "name": "ChatGPT",
+  "description": "Privacy-first ChatGPT presence; opt in to show conversation titles and messages",
+  "category": "Productivity",
+  "icon": "🤖",
+  "logo": "logo.png",
+  "version": "1.1.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://chatgpt.com/*",
+  "origins": [
+    "*://chatgpt.com/*",
+    "*://chatgpt.com",
+    "*://chat.openai.com/*",
+    "*://chat.openai.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open ChatGPT",
+  "activityType": "PLAYING",
+  "settings": [
+    { "type": "header", "label": "Privacy" },
+    {
+      "key": "showConversationTitle",
+      "type": "toggle",
+      "label": "Show conversation title",
+      "description": "Include the name of the chat you are in",
+      "default": false
+    },
+    {
+      "key": "showLastUserMessage",
+      "type": "toggle",
+      "label": "Show last sent message",
+      "description": "Include your most recent prompt in the status",
+      "default": false
+    },
+    {
+      "key": "showLastAssistantMessage",
+      "type": "toggle",
+      "label": "Show last received message",
+      "description": "Include ChatGPT's most recent reply in the status",
+      "default": false
+    },
+    {
+      "key": "detailedPresence",
+      "type": "toggle",
+      "label": "Detailed presence",
+      "description": "Show specific modes like GPTs or new chat instead of generic \"Using ChatGPT\"",
+      "default": false
+    },
+    {
+      "key": "shareBrowsing",
+      "type": "toggle",
+      "label": "Share browsing activity",
+      "description": "Show presence when browsing ChatGPT outside of a chat",
+      "default": true
+    },
+    { "type": "header", "label": "Display" },
+    {
+      "key": "showButtons",
+      "type": "toggle",
+      "label": "Show page button",
+      "description": "Add an \"Open ChatGPT\" button linking to the current page",
+      "default": false
+    },
+    {
+      "key": "showArtwork",
+      "type": "toggle",
+      "label": "Show ChatGPT logo",
+      "description": "Display the ChatGPT logo as large artwork on Discord",
+      "default": true
+    }
+  ]
+}

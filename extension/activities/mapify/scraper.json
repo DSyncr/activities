@@ -1,0 +1,353 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "changeDetection": {
+    "compareFields": [
+      "mode",
+      "module",
+      "section",
+      "smartList",
+      "calendarView",
+      "helpModule",
+      "helpArticle",
+      "useCase"
+    ]
+  },
+  "rules": [
+    {
+      "when": {
+        "all": [
+          { "pathRegex": "^/tasks" },
+          { "urlParamExists": "task" }
+        ]
+      },
+      "emit": {
+        "mode": "tasks_task",
+        "module": "tasks",
+        "context": "Viewing a task",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "all": [
+          { "pathRegex": "^/tasks" },
+          { "urlParamExists": "add" }
+        ]
+      },
+      "emit": {
+        "mode": "tasks_create",
+        "module": "tasks",
+        "context": "Creating a task",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "all": [
+          { "pathRegex": "^/tasks" },
+          { "urlParamExists": "smartList" }
+        ]
+      },
+      "extract": {
+        "smartList": { "urlParam": "smartList" }
+      },
+      "emit": {
+        "mode": "tasks_list",
+        "module": "tasks",
+        "smartList": "{smartList}",
+        "context": "Managing tasks",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "all": [
+          { "pathRegex": "^/tasks" },
+          { "urlParamExists": "friend" }
+        ]
+      },
+      "emit": {
+        "mode": "tasks_shared",
+        "module": "tasks",
+        "context": "Viewing shared tasks",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "all": [
+          { "pathRegex": "^/settings" },
+          { "urlParamExists": "section" }
+        ]
+      },
+      "extract": {
+        "section": { "urlParam": "section" }
+      },
+      "emit": {
+        "mode": "settings",
+        "module": "settings",
+        "section": "{section}",
+        "context": "In settings",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "all": [
+          { "pathRegex": "^/calendar" },
+          { "urlParamExists": "view" }
+        ]
+      },
+      "extract": {
+        "calendarView": { "urlParam": "view" }
+      },
+      "emit": {
+        "mode": "calendar_view",
+        "module": "calendar",
+        "calendarView": "{calendarView}",
+        "context": "Viewing calendar",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "all": [
+          { "pathRegex": "^/countdowns" },
+          { "urlParamExists": "countdown" }
+        ]
+      },
+      "emit": {
+        "mode": "countdown_detail",
+        "module": "countdowns",
+        "context": "Viewing a countdown",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "all": [
+          { "pathRegex": "^/people" },
+          { "urlParamExists": "person" }
+        ]
+      },
+      "emit": {
+        "mode": "person_detail",
+        "module": "people",
+        "context": "Viewing a contact",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/help/[^/]+/[^/]+" },
+      "extract": {
+        "helpModule": { "pathRegex": "^/help/([^/]+)/", "group": 1 },
+        "helpArticle": { "pathRegex": "^/help/[^/]+/([^/?#]+)", "group": 1 }
+      },
+      "emit": {
+        "mode": "help_article",
+        "helpModule": "{helpModule}",
+        "helpArticle": "{helpArticle}",
+        "context": "Reading the docs",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/help/[^/]+/?$" },
+      "extract": {
+        "helpModule": { "pathRegex": "^/help/([^/?#]+)", "group": 1 }
+      },
+      "emit": {
+        "mode": "help_module",
+        "helpModule": "{helpModule}",
+        "context": "Reading the docs",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/help/?$" },
+      "emit": {
+        "mode": "help",
+        "context": "Reading the docs",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/use-cases/([^/?#]+)" },
+      "extract": {
+        "useCase": { "pathRegex": "^/use-cases/([^/?#]+)", "group": 1 }
+      },
+      "emit": {
+        "mode": "use_case",
+        "useCase": "{useCase}",
+        "context": "Exploring use cases",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/tasks/?$" },
+      "emit": {
+        "mode": "module",
+        "module": "tasks",
+        "context": "Managing tasks",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/calendar/?$" },
+      "emit": {
+        "mode": "module",
+        "module": "calendar",
+        "context": "Viewing calendar",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/habits/?$" },
+      "emit": {
+        "mode": "module",
+        "module": "habits",
+        "context": "Tracking habits",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/matrix/?$" },
+      "emit": {
+        "mode": "module",
+        "module": "matrix",
+        "context": "Planning priorities",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/focus/?$" },
+      "emit": {
+        "mode": "module",
+        "module": "focus",
+        "context": "In a focus session",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/finance/?$" },
+      "emit": {
+        "mode": "module",
+        "module": "finance",
+        "context": "Tracking finances",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/health/?$" },
+      "emit": {
+        "mode": "module",
+        "module": "health",
+        "context": "Monitoring health",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/people/?$" },
+      "emit": {
+        "mode": "module",
+        "module": "people",
+        "context": "Managing contacts",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/countdowns/?$" },
+      "emit": {
+        "mode": "module",
+        "module": "countdowns",
+        "context": "Viewing countdowns",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/automations/?$" },
+      "emit": {
+        "mode": "module",
+        "module": "automations",
+        "context": "Building automations",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/spaces/?$" },
+      "emit": {
+        "mode": "module",
+        "module": "spaces",
+        "context": "In a space",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/settings/?$" },
+      "emit": {
+        "mode": "module",
+        "module": "settings",
+        "context": "In settings",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/signin/?$" },
+      "emit": {
+        "mode": "signin",
+        "context": "Signing in",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/signup/?$" },
+      "emit": {
+        "mode": "signup",
+        "context": "Creating an account",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/pricing/?$" },
+      "emit": {
+        "mode": "pricing",
+        "context": "Viewing pricing",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/download/?$" },
+      "emit": {
+        "mode": "download",
+        "context": "Downloading Mapify",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/use-cases/?$" },
+      "emit": {
+        "mode": "use_cases",
+        "context": "Exploring use cases",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/?$" },
+      "emit": {
+        "mode": "home",
+        "browsing": true,
+        "context": "Browsing Mapify",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "mode": "browsing",
+      "browsing": true,
+      "context": "Browsing Mapify",
+      "pageUrl": "{url}"
+    }
+  }
+}

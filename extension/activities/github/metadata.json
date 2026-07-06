@@ -1,0 +1,96 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "description": "Shows repo, issue or PR title, file path, profile tab, search query, and avatar",
+  "category": "Development",
+  "icon": "🐙",
+  "logo": "logo.png",
+  "version": "1.1.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://github.com/*",
+  "origins": [
+    "*://github.com/*",
+    "*://github.com",
+    "*://gist.github.com/*",
+    "*://gist.github.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open on GitHub",
+  "activityType": "WATCHING",
+  "settings": [
+    { "type": "header", "label": "Display mode" },
+    {
+      "key": "genericPresence",
+      "type": "toggle",
+      "label": "Generic presence",
+      "description": "Show a simple \"On GitHub\" status instead of detailed repo, issue, and profile info",
+      "default": false
+    },
+    {
+      "key": "shareBrowsing",
+      "type": "toggle",
+      "label": "Share browsing activity",
+      "description": "Show presence on the home page, explore, notifications, and other non-repo pages",
+      "default": true
+    },
+    {
+      "key": "detailedBrowsing",
+      "type": "toggle",
+      "label": "Detailed browsing labels",
+      "description": "Show specific pages like Explore or Notifications instead of generic \"Browsing GitHub\"",
+      "default": true
+    },
+    { "type": "header", "label": "Artwork & buttons" },
+    {
+      "key": "showArtwork",
+      "type": "toggle",
+      "label": "Show avatars",
+      "description": "Display profile and repository avatars on Discord",
+      "default": true
+    },
+    {
+      "key": "showButtons",
+      "type": "toggle",
+      "label": "Show link buttons",
+      "description": "Add buttons linking to the repo, issue, profile, or page",
+      "default": true
+    },
+    {
+      "key": "showSmallStatus",
+      "type": "toggle",
+      "label": "Show status icon",
+      "description": "Small GitHub icon beside the large artwork",
+      "default": true
+    },
+    { "type": "header", "label": "Rich details" },
+    {
+      "key": "showRepoName",
+      "type": "toggle",
+      "label": "Show repository name",
+      "description": "Include owner/repo in the status line where available",
+      "default": true
+    },
+    {
+      "key": "showIssueTitles",
+      "type": "toggle",
+      "label": "Show issue & PR titles",
+      "description": "Include issue, pull request, and discussion titles in the status",
+      "default": true
+    },
+    {
+      "key": "showSearchQuery",
+      "type": "toggle",
+      "label": "Show search queries",
+      "description": "Display what you are searching for on GitHub",
+      "default": true
+    },
+    {
+      "key": "showProfileTabs",
+      "type": "toggle",
+      "label": "Show profile tabs",
+      "description": "Include the active profile tab (repos, stars, etc.) when viewing profiles",
+      "default": true
+    }
+  ]
+}

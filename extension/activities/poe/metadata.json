@@ -1,0 +1,19 @@
+{
+  "id": "poe",
+  "name": "Poe",
+  "description": "Shows in a conversation — not chat content",
+  "category": "AI",
+  "icon": "🤖",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://poe.com/*",
+  "origins": [
+    "*://poe.com/*",
+    "*://poe.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Poe",
+  "activityType": "PLAYING"
+}

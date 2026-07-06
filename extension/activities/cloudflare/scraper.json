@@ -1,0 +1,825 @@
+{
+  "version": 2,
+  "pollMs": 2500,
+  "changeDetection": {
+    "compareFields": [
+      "mode",
+      "scope",
+      "sectionTail",
+      "docSection",
+      "ztSection"
+    ]
+  },
+  "profiles": [
+    {
+      "when": { "hostnameIncludes": "one.dash.cloudflare.com" },
+      "rules": [
+        {
+          "when": { "pathRegex": "^/[^/]+/access" },
+          "extract": {
+            "ztSection": {
+              "regexReplace": {
+                "source": "{path}",
+                "pattern": "^/[^/]+/?",
+                "replacement": ""
+              }
+            }
+          },
+          "emit": {
+            "mode": "zero_trust",
+            "scope": "zero_trust",
+            "ztSection": "{ztSection}",
+            "context": "Managing Access",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathRegex": "^/[^/]+/gateway" },
+          "extract": {
+            "ztSection": {
+              "regexReplace": {
+                "source": "{path}",
+                "pattern": "^/[^/]+/?",
+                "replacement": ""
+              }
+            }
+          },
+          "emit": {
+            "mode": "zero_trust",
+            "scope": "zero_trust",
+            "ztSection": "{ztSection}",
+            "context": "Managing Gateway",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": {
+            "any": [
+              { "pathRegex": "^/[^/]+/networks" },
+              { "pathRegex": "^/[^/]+/tunnels" },
+              { "pathRegex": "^/[^/]+/routes" }
+            ]
+          },
+          "extract": {
+            "ztSection": {
+              "regexReplace": {
+                "source": "{path}",
+                "pattern": "^/[^/]+/?",
+                "replacement": ""
+              }
+            }
+          },
+          "emit": {
+            "mode": "zero_trust",
+            "scope": "zero_trust",
+            "ztSection": "{ztSection}",
+            "context": "Managing networks",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": {
+            "any": [
+              { "pathRegex": "^/[^/]+/analytics" },
+              { "pathRegex": "^/[^/]+/insights" },
+              { "pathRegex": "^/[^/]+/dashboards" }
+            ]
+          },
+          "extract": {
+            "ztSection": {
+              "regexReplace": {
+                "source": "{path}",
+                "pattern": "^/[^/]+/?",
+                "replacement": ""
+              }
+            }
+          },
+          "emit": {
+            "mode": "zero_trust",
+            "scope": "zero_trust",
+            "ztSection": "{ztSection}",
+            "context": "Viewing Zero Trust analytics",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": {
+            "any": [
+              { "pathIncludes": "/casb" },
+              { "pathIncludes": "/email-security" },
+              { "pathIncludes": "/browser-isolation" },
+              { "pathIncludes": "/data-loss-prevention" },
+              { "pathIncludes": "/dex" }
+            ]
+          },
+          "extract": {
+            "ztSection": {
+              "regexReplace": {
+                "source": "{path}",
+                "pattern": "^/[^/]+/?",
+                "replacement": ""
+              }
+            }
+          },
+          "emit": {
+            "mode": "zero_trust",
+            "scope": "zero_trust",
+            "ztSection": "{ztSection}",
+            "context": "Managing Zero Trust",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/my-team" },
+          "emit": {
+            "mode": "zero_trust",
+            "scope": "zero_trust",
+            "ztSection": "my-team",
+            "context": "Managing team",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/settings" },
+          "emit": {
+            "mode": "zero_trust",
+            "scope": "zero_trust",
+            "ztSection": "settings",
+            "context": "Zero Trust settings",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathRegex": "^/[^/]+/?$" },
+          "emit": {
+            "mode": "zero_trust",
+            "scope": "zero_trust",
+            "ztSection": "overview",
+            "context": "Zero Trust overview",
+            "pageUrl": "{url}"
+          }
+        }
+      ]
+    },
+    {
+      "when": { "hostnameIncludes": "developers.cloudflare.com" },
+      "rules": [
+        {
+          "when": { "pathRegex": "^/[^/]+/[^/]+" },
+          "extract": {
+            "docSection": {
+              "regexReplace": {
+                "source": "{path}",
+                "pattern": "^/?",
+                "replacement": ""
+              }
+            }
+          },
+          "emit": {
+            "mode": "docs",
+            "scope": "docs",
+            "docSection": "{docSection}",
+            "context": "Reading documentation",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathRegex": "^/[^/]+/?$" },
+          "extract": {
+            "docSection": { "pathRegex": "^/([^/?#]+)", "group": 1 }
+          },
+          "emit": {
+            "mode": "docs",
+            "scope": "docs",
+            "docSection": "{docSection}",
+            "context": "Reading documentation",
+            "pageUrl": "{url}"
+          }
+        }
+      ]
+    },
+    {
+      "when": {
+        "any": [
+          { "hostnameIncludes": "www.cloudflare.com" },
+          { "hostnameIncludes": "cloudflare.com" }
+        ],
+        "not": { "hostnameIncludes": "dash" }
+      },
+      "rules": [
+        {
+          "when": { "pathIncludes": "/products" },
+          "emit": {
+            "mode": "marketing",
+            "scope": "marketing",
+            "context": "Browsing products",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/plans" },
+          "emit": {
+            "mode": "marketing",
+            "scope": "marketing",
+            "context": "Viewing plans",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathIncludes": "/learning" },
+          "emit": {
+            "mode": "marketing",
+            "scope": "marketing",
+            "context": "Learning Cloudflare",
+            "pageUrl": "{url}"
+          }
+        },
+        {
+          "when": { "pathRegex": "^/?$" },
+          "emit": {
+            "mode": "marketing",
+            "scope": "marketing",
+            "browsing": true,
+            "context": "Browsing Cloudflare",
+            "pageUrl": "{url}"
+          }
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/login" },
+          { "pathIncludes": "/sign-up" },
+          { "pathIncludes": "/sign-up/" },
+          { "pathIncludes": "/forgot-password" }
+        ]
+      },
+      "emit": {
+        "mode": "auth",
+        "scope": "auth",
+        "context": "Signing in",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/profile/" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/profile/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "profile",
+        "scope": "profile",
+        "sectionTail": "{sectionTail}",
+        "context": "Account profile",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/websites/?$" },
+      "emit": {
+        "mode": "account",
+        "scope": "account",
+        "sectionTail": "websites",
+        "context": "Viewing websites",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "urlParamExists": "to" },
+      "extract": {
+        "deeplink": { "urlParam": "to" },
+        "sectionTail": {
+          "coalesce": [
+            {
+              "regexReplace": {
+                "source": "{deeplink}",
+                "pattern": "^/?[^/]+/[^/]+/(.+)$",
+                "replacement": "$1"
+              }
+            },
+            {
+              "regexReplace": {
+                "source": "{deeplink}",
+                "pattern": "^/?[^/]+/([^/?#]+)/?$",
+                "replacement": "$1"
+              }
+            }
+          ]
+        }
+      },
+      "require": ["sectionTail"],
+      "emit": {
+        "mode": "deeplink",
+        "scope": "deeplink",
+        "sectionTail": "{sectionTail}",
+        "context": "Cloudflare dashboard",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/dns" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/ssl-tls" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/security" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/access" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/speed" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/caching" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/rules" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/workers" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/network" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/traffic" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/analytics" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/logs" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/email-routing" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/[^/]+/[^/]+/firewall" },
+          { "pathRegex": "^/[^/]+/[^/]+/waf" }
+        ]
+      },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/page-rules" },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/[^/]+/[^/]+/zaraz" },
+          { "pathRegex": "^/[^/]+/[^/]+/content-protection" }
+        ]
+      },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/[^/]+/[^/]+/apps" },
+          { "pathRegex": "^/[^/]+/[^/]+/custom-pages" },
+          { "pathRegex": "^/[^/]+/[^/]+/stream" },
+          { "pathRegex": "^/[^/]+/[^/]+/web3" },
+          { "pathRegex": "^/[^/]+/[^/]+/spectrum" }
+        ]
+      },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "zone",
+        "scope": "zone",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+/?$" },
+      "emit": {
+        "mode": "zone_overview",
+        "scope": "zone",
+        "sectionTail": "overview",
+        "context": "Managing a domain",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "pathRegex": "^/[^/]+/(workers-and-pages|workers|r2|pages|d1|queues|vectorize|hyperdrive|workers-ai)(/|$)"
+      },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "account",
+        "scope": "account",
+        "sectionTail": "{sectionTail}",
+        "context": "Building on Cloudflare",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "pathRegex": "^/[^/]+/(billing|members|audit-log|audit-logs|notifications|api-tokens|registrar|support)(/|$)"
+      },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "account",
+        "scope": "account",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing account",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "pathRegex": "^/[^/]+/(security-center|turnstile|waiting-room|challenges|area-1|email-security|waf)(/|$)"
+      },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "account",
+        "scope": "account",
+        "sectionTail": "{sectionTail}",
+        "context": "Security products",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "pathRegex": "^/[^/]+/(magic-wan|magic-transit|magic-networks|tunnels|network-interconnect|load-balancing)(/|$)"
+      },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "account",
+        "scope": "account",
+        "sectionTail": "{sectionTail}",
+        "context": "Managing networking",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "pathRegex": "^/[^/]+/(stream|images|email|analytics|configurations|abuse-reports|blocked-content|carbon|logpush|spectrum)(/|$)"
+      },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "account",
+        "scope": "account",
+        "sectionTail": "{sectionTail}",
+        "context": "Cloudflare dashboard",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "pathRegex": "^/[^/]+/(zero-trust|websites|domains|home)(/|$)"
+      },
+      "extract": {
+        "sectionTail": {
+          "regexReplace": {
+            "source": "{path}",
+            "pattern": "^/[^/]+/?",
+            "replacement": ""
+          }
+        }
+      },
+      "emit": {
+        "mode": "account",
+        "scope": "account",
+        "sectionTail": "{sectionTail}",
+        "context": "Cloudflare dashboard",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/?$" },
+      "emit": {
+        "mode": "account_home",
+        "scope": "account",
+        "sectionTail": "home",
+        "context": "Account overview",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "mode": "browsing",
+      "scope": "dashboard",
+      "browsing": true,
+      "context": "Browsing Cloudflare",
+      "pageUrl": "{url}"
+    }
+  }
+}

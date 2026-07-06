@@ -1,0 +1,21 @@
+{
+  "id": "element",
+  "name": "Element",
+  "description": "Shows in a room, browsing a space, or using Element — not room names",
+  "category": "Productivity",
+  "icon": "💬",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://app.element.io/*",
+  "origins": [
+    "*://app.element.io/*",
+    "*://app.element.io",
+    "*://element.*/*",
+    "*://chat.element.io/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Element",
+  "activityType": "PLAYING"
+}

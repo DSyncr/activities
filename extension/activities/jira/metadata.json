@@ -1,0 +1,18 @@
+{
+  "id": "jira",
+  "name": "Jira",
+  "description": "Shows viewing an issue, board, or project — not issue or project names",
+  "category": "Development",
+  "icon": "🔷",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://*.atlassian.net/*",
+  "origins": [
+    "*://*.atlassian.net/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Jira",
+  "activityType": "PLAYING"
+}

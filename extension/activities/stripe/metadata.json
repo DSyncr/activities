@@ -1,0 +1,30 @@
+{
+  "id": "stripe",
+  "name": "Stripe",
+  "description": "Show what you're doing on the Stripe.com website!",
+  "category": "Website",
+  "icon": "🔌",
+  "version": "1.0.0",
+  "author": "ClawB1t",
+  "scraper": "remote",
+  "origins": [
+    "*://stripe.com/*",
+    "*://stripe.com",
+    "*://dashboard.stripe.com/*",
+    "*://dashboard.stripe.com"
+  ],
+  "minEngineVersion": "2.2.0",
+  "urlPattern": "*://stripe.com/*",
+  "activityType": "PLAYING",
+  "buttonLabel": "Open page",
+  "logo": "logo.png",
+  "settings": [
+    {
+      "type": "toggle",
+      "label": "Show Details",
+      "key": "showDetails",
+      "description": "Show exact page name of what you're viewing. ⚠️ EXTREME RISK OF EXPOSING DATA. DO NOT ACTIVATE UNLESS YOU ABSOLUTELY WANT TO.",
+      "default": false
+    }
+  ]
+}

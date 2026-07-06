@@ -1,0 +1,20 @@
+{
+  "id": "instagram",
+  "name": "Instagram",
+  "description": "Shows DMs, stories, Reels, a post, or Explore — not usernames or captions",
+  "category": "Social",
+  "icon": "📸",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://www.instagram.com/*",
+  "origins": [
+    "*://www.instagram.com/*",
+    "*://instagram.com/*",
+    "*://instagram.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Instagram",
+  "activityType": "WATCHING"
+}

@@ -1,0 +1,62 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "rules": [
+    {
+      "emit": {
+        "title": "On the Dashboard",
+        "pageUrl": "https://stripe.com",
+        "buttonLabel": "Open Stripe.com",
+        "thumbnailUrl": "{ogImage}",
+        "smallImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqA7oJmsogQw7CIJgLIsfANpICtskop6nyoeaWLhy4yzYqJ38TRwoC1Vfk&s=10",
+        "pageTitle": "{pageTitle}",
+        "ogImage": "{ogImage}"
+      },
+      "when": {
+        "hostnameEquals": "dashboard.stripe.com"
+      },
+      "extract": {
+        "pageTitle": {
+          "title": {}
+        },
+        "ogImage": {
+          "metaContent": "og:image"
+        }
+      }
+    },
+    {
+      "emit": {
+        "pageUrl": "https://stripe.com",
+        "buttonLabel": "Open Stripe.com",
+        "smallImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqA7oJmsogQw7CIJgLIsfANpICtskop6nyoeaWLhy4yzYqJ38TRwoC1Vfk&s=10",
+        "thumbnailUrl": "{ogImage}",
+        "title": "On Stripe",
+        "ogImage": "{ogImage}",
+        "pageTitle": "{pageTitle}"
+      },
+      "when": {
+        "pathIncludes": "/"
+      },
+      "extract": {
+        "ogImage": {
+          "metaContent": "og:image"
+        },
+        "pageTitle": {
+          "title": {}
+        }
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "browsing": true,
+      "browsingContext": "Browsing"
+    }
+  },
+  "fallback": {
+    "emit": {
+      "browsing": true,
+      "browsingContext": "Browsing"
+    }
+  }
+}

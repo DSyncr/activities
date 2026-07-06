@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "pathRegex": "^/#" },
+      "emit": { "mode": "drawing", "context": "Drawing", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

@@ -1,0 +1,46 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/bookmarks"
+                               },
+                      "emit":  {
+                                   "mode":  "bookmarks",
+                                   "context":  "Browsing bookmarks",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/collections/"
+                               },
+                      "emit":  {
+                                   "mode":  "collections",
+                                   "context":  "Browsing collections",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/works?"
+                               },
+                      "emit":  {
+                                   "mode":  "search",
+                                   "context":  "Searching",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

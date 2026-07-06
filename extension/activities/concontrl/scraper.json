@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "pollMs": 5000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/dashboard" },
+      "emit": { "mode": "dashboard", "context": "On the dashboard", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/registrations" },
+      "emit": { "mode": "registrations", "context": "Managing registrations", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/vendors" },
+      "emit": { "mode": "vendors", "context": "Managing vendors", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/panels" },
+      "emit": { "mode": "panels", "context": "Managing panels", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/staff" },
+      "emit": { "mode": "staff", "context": "Managing staff", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "mode": "using", "context": "Using ConContrl", "pageUrl": "{url}" } }
+}

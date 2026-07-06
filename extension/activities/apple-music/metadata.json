@@ -1,0 +1,19 @@
+{
+  "id": "apple-music",
+  "name": "Apple Music",
+  "description": "Shows album, artist, playlist, or search mode — not song titles",
+  "category": "Music",
+  "icon": "🍎",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://music.apple.com/*",
+  "origins": [
+    "*://music.apple.com/*",
+    "*://music.apple.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Apple Music",
+  "activityType": "PLAYING"
+}

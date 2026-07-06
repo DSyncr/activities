@@ -1,0 +1,19 @@
+{
+  "id": "google-meet",
+  "name": "Google Meet",
+  "description": "Shows in a call or joining a call — not meeting names",
+  "category": "Productivity",
+  "icon": "📹",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://meet.google.com/*",
+  "origins": [
+    "*://meet.google.com/*",
+    "*://meet.google.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Google Meet",
+  "activityType": "PLAYING"
+}

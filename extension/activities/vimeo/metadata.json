@@ -1,0 +1,20 @@
+{
+  "id": "vimeo",
+  "name": "Vimeo",
+  "description": "Shows watching a video, browsing a channel, or groups",
+  "category": "Video",
+  "icon": "🎬",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://vimeo.com/*",
+  "origins": [
+    "*://vimeo.com/*",
+    "*://vimeo.com",
+    "*://player.vimeo.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Vimeo",
+  "activityType": "WATCHING"
+}

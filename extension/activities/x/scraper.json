@@ -1,0 +1,275 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "changeDetection": {
+    "compareFields": ["mode", "details", "state", "handle", "searchQuery"]
+  },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/compose" },
+      "emit": {
+        "mode": "drafting",
+        "details": "Drafting a post",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "selectorExists": [
+          "[role=\"dialog\"][aria-modal=\"true\"] [data-testid=\"tweetTextarea_0\"]"
+        ]
+      },
+      "emit": {
+        "mode": "drafting",
+        "details": "Drafting a post",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/search" },
+      "extract": {
+        "searchQuery": {
+          "coalesce": [
+            { "urlParam": "q" },
+            { "selectorText": "[data-testid=\"SearchBox_Search_Input\"]" }
+          ]
+        },
+        "searchTab": { "urlParam": "f" }
+      },
+      "require": ["searchQuery"],
+      "emit": {
+        "mode": "searching",
+        "details": "Searching for",
+        "state": "{searchQuery}",
+        "searchQuery": "{searchQuery}",
+        "searchTab": "{searchTab}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "/status/\\d+" },
+      "extract": {
+        "handle": { "pathRegex": "^/([^/]+)/status", "group": 1 },
+        "tweetText": {
+          "selectorText": "article[data-testid=\"tweet\"] [data-testid=\"tweetText\"]"
+        },
+        "authorName": {
+          "selectorText": "article[data-testid=\"tweet\"] [data-testid=\"User-Name\"]"
+        },
+        "avatarUrl": {
+          "coalesce": [
+            {
+              "selectorAttr": {
+                "selector": "article[data-testid=\"tweet\"] [data-testid=\"Tweet-User-Avatar\"] img",
+                "attr": "src",
+                "stripQuery": true
+              }
+            },
+            {
+              "selectorAttr": {
+                "selector": "article[data-testid=\"tweet\"] img[src*=\"profile_images\"]",
+                "attr": "src",
+                "stripQuery": true
+              }
+            }
+          ]
+        },
+        "thumbUrl": {
+          "selectorAttr": {
+            "selector": "article[data-testid=\"tweet\"] [data-testid=\"tweetPhoto\"] img",
+            "attr": "src",
+            "stripQuery": true
+          }
+        }
+      },
+      "require": ["handle"],
+      "emit": {
+        "mode": "viewing_post",
+        "details": "@{handle}",
+        "state": "{tweetText}",
+        "handle": "{handle}",
+        "authorName": "{authorName}",
+        "tweetText": "{tweetText}",
+        "avatarUrl": "{avatarUrl}",
+        "thumbUrl": "{thumbUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "/(with_replies|media|highlights)$" },
+      "extract": {
+        "handle": { "pathRegex": "^/([^/]+)/", "group": 1 },
+        "profileTab": { "pathRegex": "/(with_replies|media|highlights)$", "group": 1 },
+        "displayName": { "selectorText": "[data-testid=\"UserName\"]" },
+        "ogImage": { "metaContent": "og:image" },
+        "avatarUrl": {
+          "coalesce": [
+            {
+              "excludeIfIncludes": {
+                "source": "{ogImage}",
+                "needles": ["profile_banners", "default_profile"]
+              }
+            },
+            { "metaContent": "og:image" },
+            {
+              "selectorAttr": {
+                "selector": "[data-testid=\"primaryColumn\"] a[href*=\"/photo\"] img",
+                "attr": "src"
+              }
+            },
+            {
+              "selectorAttr": {
+                "selector": "[data-testid=\"primaryColumn\"] [data-testid^=\"UserAvatar-Container-\"] img",
+                "attr": "src"
+              }
+            },
+            {
+              "selectorAttr": {
+                "selector": "[data-testid=\"primaryColumn\"] img[src*=\"pbs.twimg.com/profile_images\"]",
+                "attr": "src"
+              }
+            }
+          ]
+        }
+      },
+      "require": ["handle"],
+      "emit": {
+        "mode": "viewing_profile",
+        "details": "Viewing {displayName}'s profile",
+        "state": "@{handle}",
+        "handle": "{handle}",
+        "displayName": "{displayName}",
+        "profileTab": "{profileTab}",
+        "avatarUrl": "{avatarUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "all": [
+          { "pathRegex": "^/[^/]+$" },
+          {
+            "selectorExists": [
+              "[data-testid=\"UserProfileHeader_Items\"]",
+              "[data-testid=\"UserDescription\"]"
+            ]
+          }
+        ]
+      },
+      "extract": {
+        "handle": { "pathRegex": "^/([^/]+)$", "group": 1 },
+        "displayName": { "selectorText": "[data-testid=\"UserName\"]" },
+        "ogImage": { "metaContent": "og:image" },
+        "avatarUrl": {
+          "coalesce": [
+            {
+              "excludeIfIncludes": {
+                "source": "{ogImage}",
+                "needles": ["profile_banners", "default_profile"]
+              }
+            },
+            { "metaContent": "og:image" },
+            {
+              "selectorAttr": {
+                "selector": "[data-testid=\"primaryColumn\"] a[href*=\"/photo\"] img",
+                "attr": "src"
+              }
+            },
+            {
+              "selectorAttr": {
+                "selector": "[data-testid=\"primaryColumn\"] [data-testid^=\"UserAvatar-Container-\"] img",
+                "attr": "src"
+              }
+            },
+            {
+              "selectorAttr": {
+                "selector": "[data-testid=\"primaryColumn\"] img[src*=\"pbs.twimg.com/profile_images\"]",
+                "attr": "src"
+              }
+            }
+          ]
+        }
+      },
+      "require": ["handle"],
+      "emit": {
+        "mode": "viewing_profile",
+        "details": "Viewing {displayName}'s profile",
+        "state": "@{handle}",
+        "handle": "{handle}",
+        "displayName": "{displayName}",
+        "avatarUrl": "{avatarUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/home" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing Home",
+        "context": "Home",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/explore" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing Explore",
+        "context": "Explore",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/notifications" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing Notifications",
+        "context": "Notifications",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/messages" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing Messages",
+        "context": "Messages",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/bookmarks" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing Bookmarks",
+        "context": "Bookmarks",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/lists" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing Lists",
+        "context": "Lists",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/settings" },
+      "emit": {
+        "mode": "browsing",
+        "details": "Browsing Settings",
+        "context": "Settings",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "mode": "browsing",
+      "details": "Browsing X",
+      "pageUrl": "{url}"
+    }
+  }
+}

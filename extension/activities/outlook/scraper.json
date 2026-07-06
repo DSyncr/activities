@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": {
+        "any": [
+          { "selectorExists": ["[aria-label='Message body'][contenteditable]"] },
+          { "selectorExists": ["div[role='dialog'] [aria-label='To']"] }
+        ]
+      },
+      "emit": { "mode": "composing", "context": "Composing an email", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "selectorExists": ["[aria-label='Message list']", ".customScrollBar"] },
+      "emit": { "mode": "reading", "context": "Viewing an email", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "mode": "browsing", "context": "Browsing emails", "pageUrl": "{url}" } }
+}

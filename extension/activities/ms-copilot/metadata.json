@@ -1,0 +1,19 @@
+{
+  "id": "ms-copilot",
+  "name": "Microsoft Copilot",
+  "description": "Shows chatting with Copilot — not conversation content",
+  "category": "Productivity",
+  "icon": "🤖",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://copilot.microsoft.com/*",
+  "origins": [
+    "*://copilot.microsoft.com/*",
+    "*://copilot.microsoft.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Copilot",
+  "activityType": "PLAYING"
+}

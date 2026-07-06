@@ -1,0 +1,20 @@
+{
+  "id": "medium",
+  "name": "Medium",
+  "description": "Shows article, publication, search, or tags page — not article titles",
+  "category": "Reading",
+  "icon": "📰",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://medium.com/*",
+  "origins": [
+    "*://medium.com/*",
+    "*://medium.com",
+    "*://*.medium.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Medium",
+  "activityType": "WATCHING"
+}

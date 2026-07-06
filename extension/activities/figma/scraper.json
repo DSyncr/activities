@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/design/" },
+      "emit": { "mode": "design", "context": "Designing", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/proto/" },
+      "emit": { "mode": "prototype", "context": "Viewing a prototype", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/board/" },
+      "emit": { "mode": "figjam", "context": "Using FigJam", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/slides/" },
+      "emit": { "mode": "slides", "context": "Using Figma Slides", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

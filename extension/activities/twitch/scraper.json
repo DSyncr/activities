@@ -1,0 +1,263 @@
+{
+    "version":  2,
+    "pollMs":  2000,
+    "changeDetection":  {
+                            "seekThreshold":  5,
+                            "alwaysSendOn":  [
+                                                 "mode",
+                                                 "browsingContext",
+                                                 "searchQuery",
+                                                 "channelTab"
+                                             ],
+                            "compareFields":  [
+                                                  "mode",
+                                                  "channel",
+                                                  "title",
+                                                  "gameName",
+                                                  "avatarUrl",
+                                                  "paused"
+                                              ],
+                            "playbackFields":  {
+                                                   "time":  "currentTime",
+                                                   "paused":  "paused"
+                                               }
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathRegex":  "/directory/category/([^/]+)"
+                               },
+                      "extract":  {
+                                      "categorySlug":  {
+                                                           "pathRegex":  "/directory/category/([^/]+)",
+                                                           "group":  1
+                                                       },
+                                      "browsingContext":  {
+                                                              "regexReplace":  {
+                                                                                   "source":  "{categorySlug}",
+                                                                                   "pattern":  "[+%20-]+",
+                                                                                   "replacement":  " "
+                                                                               }
+                                                          }
+                                  },
+                      "require":  [
+                                      "browsingContext"
+                                  ],
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "{browsingContext}",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "/directory/game/([^/]+)"
+                               },
+                      "extract":  {
+                                      "gameSlug":  {
+                                                       "pathRegex":  "/directory/game/([^/]+)",
+                                                       "group":  1
+                                                   },
+                                      "browsingContext":  {
+                                                              "regexReplace":  {
+                                                                                   "source":  "{gameSlug}",
+                                                                                   "pattern":  "[+%20-]+",
+                                                                                   "replacement":  " "
+                                                                               }
+                                                          }
+                                  },
+                      "require":  [
+                                      "browsingContext"
+                                  ],
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "{browsingContext}",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/directory/?$"
+                               },
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "Browse",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/following(?:/|$)"
+                               },
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "Following",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/subscriptions(?:/|$)"
+                               },
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "Subscriptions",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/settings(?:/|$)"
+                               },
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "Settings",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/inventory(?:/|$)"
+                               },
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "Inventory",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/wallet(?:/|$)"
+                               },
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "Wallet",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/drops(?:/|$)"
+                               },
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "Drops",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/friends(?:/|$)"
+                               },
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "Friends",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/turbo(?:/|$)"
+                               },
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "Turbo",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/prime(?:/|$)"
+                               },
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "Prime",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/broadcast(?:/|$)"
+                               },
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "Broadcast",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/downloads(?:/|$)"
+                               },
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "Downloads",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/creatorcamp(?:/|$)"
+                               },
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "Creator Camp",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/([a-zA-Z0-9_]+)/?$"
+                               },
+                      "extract":  {
+                                      "channel":  {
+                                                       "pathRegex":  "^/([a-zA-Z0-9_]+)/?$",
+                                                       "group":  1
+                                                   }
+                                  },
+                      "require":  [
+                                      "channel"
+                                  ],
+                      "emit":  {
+                                   "mode":  "watching_live",
+                                   "channel":  "{channel}",
+                                   "details":  "{channel}",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/$"
+                               },
+                      "emit":  {
+                                   "mode":  "browsing",
+                                   "browsing":  true,
+                                   "browsingContext":  "Home",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "mode":  "browsing",
+                                 "browsing":  true,
+                                 "browsingContext":  "Twitch",
+                                 "pageUrl":  "{url}"
+                             }
+                }
+}

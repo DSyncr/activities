@@ -1,0 +1,20 @@
+{
+  "id": "tumblr",
+  "name": "Tumblr",
+  "description": "Shows viewing a post, exploring, or searching",
+  "category": "Social",
+  "icon": "🔵",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://tumblr.com/*",
+  "origins": [
+    "*://tumblr.com/*",
+    "*://tumblr.com",
+    "*://www.tumblr.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Tumblr",
+  "activityType": "WATCHING"
+}

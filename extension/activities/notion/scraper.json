@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "selectorExists": ["[contenteditable][data-content-editable-leaf]", "[contenteditable].notranslate"] },
+      "emit": { "mode": "editing", "context": "Editing a page", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

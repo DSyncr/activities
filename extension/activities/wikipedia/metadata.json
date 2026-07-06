@@ -1,0 +1,18 @@
+{
+  "id": "wikipedia",
+  "name": "Wikipedia",
+  "description": "Shows article title, section, lead image, and search query on search pages",
+  "category": "Reading",
+  "icon": "📖",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://*.wikipedia.org/*",
+  "origins": [
+    "*://*.wikipedia.org/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Wikipedia",
+  "activityType": "WATCHING"
+}

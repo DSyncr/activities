@@ -1,0 +1,20 @@
+{
+  "id": "startpage",
+  "name": "Startpage",
+  "description": "Shows searching or browsing — not your search query",
+  "category": "Productivity",
+  "icon": "🔍",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://www.startpage.com/*",
+  "origins": [
+    "*://www.startpage.com/*",
+    "*://startpage.com/*",
+    "*://startpage.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Startpage",
+  "activityType": "PLAYING"
+}

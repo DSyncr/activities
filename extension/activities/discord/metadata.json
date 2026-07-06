@@ -1,0 +1,23 @@
+{
+  "id": "discord",
+  "name": "Discord",
+  "description": "Shows client area like DMs, servers, Nitro, shop, or Developer Portal section",
+  "category": "Social",
+  "icon": "💬",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://discord.com/*",
+  "origins": [
+    "*://discord.com/*",
+    "*://discord.com",
+    "*://discordapp.com/*",
+    "*://discordapp.com",
+    "*://ptb.discord.com/*",
+    "*://canary.discord.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Discord",
+  "activityType": "PLAYING"
+}

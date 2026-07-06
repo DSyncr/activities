@@ -1,0 +1,46 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/video/"
+                               },
+                      "emit":  {
+                                   "mode":  "video",
+                                   "context":  "Watching a lesson",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/article/"
+                               },
+                      "emit":  {
+                                   "mode":  "article",
+                                   "context":  "Reading an article",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/course/"
+                               },
+                      "emit":  {
+                                   "mode":  "course",
+                                   "context":  "In a course",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

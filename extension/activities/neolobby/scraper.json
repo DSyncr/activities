@@ -1,0 +1,246 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "changeDetection": {
+    "compareFields": [
+      "mode",
+      "handle",
+      "displayName",
+      "postText",
+      "avatarUrl",
+      "searchQuery",
+      "pageTitle",
+      "browsingContext"
+    ]
+  },
+  "rules": [
+    {
+      "when": { "pathRegex": "^/post/([a-z0-9]{16})(?:/comment/([a-z0-9]{16}))?$" },
+      "extract": {
+        "postId": { "pathRegex": "^/post/([a-z0-9]{16})", "group": 1 },
+        "displayName": {
+          "coalesce": [
+            { "selectorText": "[role=\"dialog\"] .font-bold.rounded-sm" },
+            { "selectorText": "article .font-bold.rounded-sm" },
+            { "selectorText": "article .font-bold" }
+          ]
+        },
+        "handleLine": {
+          "coalesce": [
+            { "selectorText": "[role=\"dialog\"] span.text-muted" },
+            { "selectorText": "article span.text-muted" }
+          ]
+        },
+        "handle": {
+          "regexReplace": {
+            "source": "{handleLine}",
+            "pattern": "^@",
+            "replacement": ""
+          }
+        },
+        "postText": {
+          "coalesce": [
+            { "selectorText": "[role=\"dialog\"] .whitespace-pre-wrap.break-words" },
+            { "selectorText": "article .whitespace-pre-wrap.break-words" }
+          ]
+        },
+        "avatarUrl": {
+          "coalesce": [
+            { "selectorAttr": { "selector": "a[aria-label$=\" profile\"] img", "attr": "src" } },
+            { "selectorAttr": { "selector": "[role=\"dialog\"] .rounded-full img", "attr": "src" } },
+            { "selectorAttr": { "selector": "article .rounded-full img", "attr": "src" } }
+          ]
+        },
+        "pageTitle": { "title": { "stripSuffix": " · Neolobby" } }
+      },
+      "emit": {
+        "mode": "viewing_post",
+        "context": "Viewing a post",
+        "title": "{displayName}",
+        "handle": "{handle}",
+        "displayName": "{displayName}",
+        "postText": "{postText}",
+        "avatarUrl": "{avatarUrl}",
+        "pageTitle": "{pageTitle}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/@[^/]+/search$" },
+      "extract": {
+        "handle": { "pathRegex": "^/@([^/]+)/search$", "group": 1 },
+        "searchQuery": {
+          "coalesce": [
+            { "urlParam": "q" },
+            { "selectorAttr": { "selector": "input[type=\"search\"], input[placeholder*=\"Search\"]", "attr": "value" } }
+          ]
+        },
+        "pageTitle": { "title": { "stripSuffix": " · Neolobby" } }
+      },
+      "emit": {
+        "mode": "searching",
+        "handle": "{handle}",
+        "searchQuery": "{searchQuery}",
+        "pageTitle": "{pageTitle}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/@[^/]+/?$" },
+      "extract": {
+        "handle": { "pathRegex": "^/@([^/]+)/?$", "group": 1 },
+        "displayName": { "selectorText": "h1 span > span" },
+        "avatarUrl": {
+          "coalesce": [
+            { "selectorAttr": { "selector": "button[aria-label=\"View profile photo\"] img", "attr": "src" } },
+            { "selectorAttr": { "selector": "img[src^=\"/uploads/avatars/\"]", "attr": "src" } },
+            { "selectorAttr": { "selector": ".h-24.w-24 img", "attr": "src" } }
+          ]
+        },
+        "pageTitle": { "title": { "stripSuffix": " · Neolobby" } }
+      },
+      "emit": {
+        "mode": "viewing_profile",
+        "context": "Viewing a profile",
+        "title": "{displayName}",
+        "handle": "{handle}",
+        "displayName": "{displayName}",
+        "avatarUrl": "{avatarUrl}",
+        "pageTitle": "{pageTitle}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/chats/[a-z0-9]{16}$" },
+      "extract": {
+        "displayName": { "selectorText": "header .font-bold span.truncate" },
+        "handleLine": { "selectorText": "header .text-muted" },
+        "handle": {
+          "regexReplace": {
+            "source": "{handleLine}",
+            "pattern": "^@",
+            "replacement": ""
+          }
+        },
+        "avatarUrl": { "selectorAttr": { "selector": "header .rounded-full img", "attr": "src" } },
+        "pageTitle": { "title": { "stripSuffix": " · Neolobby" } }
+      },
+      "emit": {
+        "mode": "chatting",
+        "context": "In a chat",
+        "title": "{displayName}",
+        "handle": "{handle}",
+        "displayName": "{displayName}",
+        "avatarUrl": "{avatarUrl}",
+        "pageTitle": "{pageTitle}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/explore" },
+      "extract": {
+        "searchQuery": {
+          "coalesce": [
+            { "urlParam": "q" },
+            { "urlParam": "hashtag" },
+            { "selectorAttr": { "selector": "input[placeholder*=\"Search\"]", "attr": "value" } }
+          ]
+        },
+        "pageTitle": { "title": { "stripSuffix": " · Neolobby" } }
+      },
+      "emit": {
+        "mode": "searching",
+        "searchQuery": "{searchQuery}",
+        "pageTitle": "{pageTitle}",
+        "browsingContext": "Explore",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/chats" },
+      "extract": {
+        "pageTitle": { "title": { "stripSuffix": " · Neolobby" } }
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Chats",
+        "pageTitle": "{pageTitle}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/notifications" },
+      "extract": {
+        "pageTitle": { "title": { "stripSuffix": " · Neolobby" } }
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Notifications",
+        "pageTitle": "{pageTitle}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/saved" },
+      "extract": {
+        "pageTitle": { "title": { "stripSuffix": " · Neolobby" } }
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Saved",
+        "pageTitle": "{pageTitle}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/feeds" },
+          { "pathRegex": "^/lists" },
+          { "pathRegex": "^/settings" }
+        ]
+      },
+      "extract": {
+        "pageTitle": { "title": { "stripSuffix": " · Neolobby" } }
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "{pageTitle}",
+        "pageTitle": "{pageTitle}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/?$" },
+          { "pathRegex": "^/post/" }
+        ]
+      },
+      "extract": {
+        "feedTab": { "urlParam": "tab" },
+        "pageTitle": { "title": { "stripSuffix": " · Neolobby" } }
+      },
+      "emit": {
+        "mode": "browsing_feed",
+        "browsing": true,
+        "feedTab": "{feedTab}",
+        "pageTitle": "{pageTitle}",
+        "browsingContext": "Home",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "mode": "browsing",
+      "browsing": true,
+      "browsingContext": "Neolobby",
+      "pageUrl": "{url}"
+    }
+  }
+}

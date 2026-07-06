@@ -1,0 +1,20 @@
+{
+  "id": "hulu",
+  "name": "Hulu",
+  "description": "Shows watching, browsing series or movies, or search — not show titles",
+  "category": "Video",
+  "icon": "🟢",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://hulu.com/*",
+  "origins": [
+    "*://hulu.com/*",
+    "*://hulu.com",
+    "*://www.hulu.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Hulu",
+  "activityType": "WATCHING"
+}

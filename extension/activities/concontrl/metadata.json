@@ -1,0 +1,19 @@
+{
+  "id": "concontrl",
+  "name": "ConContrl",
+  "description": "Shows convention admin section: dashboard, registrations, vendors, panels, or staff",
+  "category": "Productivity",
+  "icon": "🎪",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://concontrl.app/*",
+  "origins": [
+    "*://concontrl.app/*",
+    "*://concontrl.app"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open ConContrl",
+  "activityType": "PLAYING"
+}

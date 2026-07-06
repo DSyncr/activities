@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": {
+    "compareFields": ["mode", "conversationTitle", "lastUserMessage", "lastAssistantMessage"]
+  },
+  "rules": [
+    {
+      "when": { "pathRegex": "^/c/" },
+      "extract": {
+        "conversationTitle": {
+          "coalesce": [
+            { "selectorText": "nav a[aria-current='page']" },
+            { "selectorText": "nav a[data-active]" },
+            { "title": { "stripSuffix": " - ChatGPT" } },
+            { "title": { "stripSuffix": " | ChatGPT" } }
+          ]
+        },
+        "lastUserMessage": {
+          "coalesce": [
+            { "selectorText": "article:has([data-message-author-role='user']):last-of-type .markdown", "maxLength": 180 },
+            { "selectorText": "article:has([data-message-author-role='user']):last-of-type [data-message-author-role='user']", "maxLength": 180 },
+            { "selectorText": "[data-message-author-role='user'] .markdown", "maxLength": 180 }
+          ]
+        },
+        "lastAssistantMessage": {
+          "coalesce": [
+            { "selectorText": "[data-message-author-role='assistant'] .result-streaming", "maxLength": 180 },
+            { "selectorText": "article:has([data-message-author-role='assistant']):last-of-type .markdown", "maxLength": 180 },
+            { "selectorText": "article:has([data-message-author-role='assistant']):last-of-type [data-message-author-role='assistant']", "maxLength": 180 },
+            { "selectorText": "[data-message-author-role='assistant'] .markdown", "maxLength": 180 }
+          ]
+        }
+      },
+      "emit": {
+        "mode": "in_conversation",
+        "context": "In a conversation",
+        "conversationTitle": "{conversationTitle}",
+        "lastUserMessage": "{lastUserMessage}",
+        "lastAssistantMessage": "{lastAssistantMessage}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/gpts" },
+      "emit": { "mode": "gpts", "context": "Browsing GPTs", "pageUrl": "{url}" }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/?$" },
+          { "pathIncludes": "/new" }
+        ]
+      },
+      "emit": { "mode": "new", "context": "Starting a new chat", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true, "pageUrl": "{url}" } }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "substack",
+  "name": "Substack",
+  "description": "Shows reading a post, archive, or podcast page",
+  "category": "Reading",
+  "icon": "📬",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://*.substack.com/*",
+  "origins": [
+    "*://*.substack.com/*",
+    "*://substack.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Substack",
+  "activityType": "WATCHING"
+}

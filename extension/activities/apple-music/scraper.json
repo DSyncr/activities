@@ -1,0 +1,46 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/artist/"
+                               },
+                      "emit":  {
+                                   "mode":  "artist",
+                                   "context":  "Browsing an artist",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/playlist/"
+                               },
+                      "emit":  {
+                                   "mode":  "playlist",
+                                   "context":  "In a playlist",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/search/"
+                               },
+                      "emit":  {
+                                   "mode":  "search",
+                                   "context":  "Searching",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

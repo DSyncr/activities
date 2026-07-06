@@ -1,0 +1,20 @@
+{
+  "id": "tidal",
+  "name": "Tidal",
+  "description": "Shows track, album, artist, or playlist mode — not song titles",
+  "category": "Music",
+  "icon": "🌊",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://listen.tidal.com/*",
+  "origins": [
+    "*://listen.tidal.com/*",
+    "*://listen.tidal.com",
+    "*://tidal.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Tidal",
+  "activityType": "PLAYING"
+}

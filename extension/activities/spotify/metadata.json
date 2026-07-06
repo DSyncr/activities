@@ -1,0 +1,19 @@
+{
+  "id": "spotify",
+  "name": "Spotify",
+  "description": "Shows track, artist, and album when listening, plus playlist and podcast modes",
+  "category": "Music",
+  "icon": "🎵",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://open.spotify.com/*",
+  "origins": [
+    "*://open.spotify.com/*",
+    "*://open.spotify.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Spotify",
+  "activityType": "PLAYING"
+}

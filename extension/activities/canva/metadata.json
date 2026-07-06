@@ -1,0 +1,20 @@
+{
+  "id": "canva",
+  "name": "Canva",
+  "description": "Shows designing, prototype, FigJam, or Brand Kit mode — not design names",
+  "category": "Productivity",
+  "icon": "🎨",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://www.canva.com/*",
+  "origins": [
+    "*://www.canva.com/*",
+    "*://canva.com/*",
+    "*://canva.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Canva",
+  "activityType": "PLAYING"
+}

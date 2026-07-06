@@ -1,0 +1,20 @@
+{
+  "id": "max",
+  "name": "Max",
+  "description": "Shows watching, browsing series, or movies — not show titles",
+  "category": "Video",
+  "icon": "📺",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://max.com/*",
+  "origins": [
+    "*://max.com/*",
+    "*://max.com",
+    "*://www.max.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Max",
+  "activityType": "WATCHING"
+}

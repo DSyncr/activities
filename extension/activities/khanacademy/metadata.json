@@ -1,0 +1,20 @@
+{
+  "id": "khanacademy",
+  "name": "Khan Academy",
+  "description": "Shows exercise, video lesson, article, or course page",
+  "category": "Education",
+  "icon": "🎓",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://khanacademy.org/*",
+  "origins": [
+    "*://khanacademy.org/*",
+    "*://khanacademy.org",
+    "*://www.khanacademy.org/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Khan Academy",
+  "activityType": "WATCHING"
+}

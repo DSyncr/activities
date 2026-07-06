@@ -1,0 +1,19 @@
+{
+  "id": "slack",
+  "name": "Slack",
+  "description": "Shows in a DM, channel, or workspace — not workspace or channel names",
+  "category": "Productivity",
+  "icon": "💬",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://app.slack.com/*",
+  "origins": [
+    "*://app.slack.com/*",
+    "*://app.slack.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Slack",
+  "activityType": "PLAYING"
+}

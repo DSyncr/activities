@@ -1,0 +1,234 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "changeDetection": {
+    "alwaysSendOn": ["mode", "details"],
+    "compareFields": ["mode", "details", "state", "pageTitle", "dashboardTab"]
+  },
+  "profiles": [
+    {
+      "id": "status-host",
+      "when": { "hostnameIncludes": "status.wamellow.com" },
+      "rules": [
+        {
+          "emit": {
+            "mode": "status",
+            "details": "Checking Wamellow status",
+            "state": "status.wamellow.com",
+            "pageUrl": "{url}"
+          }
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "when": { "pathRegex": "^/dashboard/[^/]+/([^/?#]+)" },
+      "extract": {
+        "dashboardTab": { "pathRegex": "^/dashboard/[^/]+/([^/?#]+)", "group": 1 },
+        "pageTitle": {
+          "coalesce": [
+            { "selectorText": "h1" },
+            { "selectorText": "h2" }
+          ]
+        }
+      },
+      "emit": {
+        "mode": "dashboard",
+        "details": "Configuring server",
+        "state": "{dashboardTab}",
+        "dashboardTab": "{dashboardTab}",
+        "pageTitle": "{pageTitle}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/dashboard/[^/]+/?$" },
+      "extract": {
+        "pageTitle": {
+          "coalesce": [
+            { "selectorText": "h1" },
+            { "selectorText": "h2" }
+          ]
+        }
+      },
+      "emit": {
+        "mode": "dashboard",
+        "details": "Managing a Discord server",
+        "state": "Server dashboard",
+        "pageTitle": "{pageTitle}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/dashboard/?$" },
+      "emit": {
+        "mode": "dashboard",
+        "details": "Choosing a server",
+        "state": "Wamellow dashboard",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/docs/([^/?#]+)" },
+      "extract": {
+        "docSlug": { "pathRegex": "^/docs/([^/?#]+)", "group": 1 },
+        "pageTitle": {
+          "coalesce": [
+            { "selectorText": "h1" },
+            { "metaContent": "og:title" },
+            { "title": { "stripSuffix": " | Wamellow" } }
+          ]
+        }
+      },
+      "emit": {
+        "mode": "docs",
+        "details": "Reading documentation",
+        "state": "{pageTitle}",
+        "docSlug": "{docSlug}",
+        "pageTitle": "{pageTitle}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/docs/?$" },
+          { "pathIncludes": "/docs/index" }
+        ]
+      },
+      "emit": {
+        "mode": "docs",
+        "details": "Browsing documentation",
+        "state": "Wamellow docs",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/premium" },
+      "extract": {
+        "pageTitle": { "selectorText": "h1" }
+      },
+      "emit": {
+        "mode": "premium",
+        "details": "Viewing Wamellow Premium",
+        "state": "Premium plans",
+        "pageTitle": "{pageTitle}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/invite" },
+          { "pathIncludes": "/add" }
+        ]
+      },
+      "emit": {
+        "mode": "invite",
+        "details": "Adding Wamellow to Discord",
+        "state": "Invite flow",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/status" },
+      "emit": {
+        "mode": "status",
+        "details": "Checking Wamellow status",
+        "state": "Service status",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/disable-commands" },
+      "emit": {
+        "mode": "docs",
+        "details": "Learning to disable commands",
+        "state": "Command permissions",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/login" },
+          { "pathIncludes": "/auth" }
+        ]
+      },
+      "emit": {
+        "mode": "login",
+        "details": "Signing in to Wamellow",
+        "state": "wamellow.com",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/terms" },
+      "emit": {
+        "mode": "legal",
+        "details": "Reading Terms of Service",
+        "state": "wamellow.com",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/privacy" },
+      "emit": {
+        "mode": "legal",
+        "details": "Reading Privacy Policy",
+        "state": "wamellow.com",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/impressum" },
+      "emit": {
+        "mode": "legal",
+        "details": "Reading Impressum",
+        "state": "wamellow.com",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/payment" },
+          { "pathIncludes": "/checkout" }
+        ]
+      },
+      "emit": {
+        "mode": "premium",
+        "details": "Managing subscription",
+        "state": "Wamellow Premium",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/$" },
+      "emit": {
+        "mode": "home",
+        "details": "Exploring Wamellow",
+        "state": "Next-gen Discord bot",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "default": {
+    "extract": {
+      "pageTitle": {
+        "coalesce": [
+          { "selectorText": "h1" },
+          { "title": { "stripSuffix": " | Wamellow" } }
+        ]
+      }
+    },
+    "emit": {
+      "mode": "browsing",
+      "details": "Browsing wamellow.com",
+      "state": "{pageTitle}",
+      "pageTitle": "{pageTitle}",
+      "pageUrl": "{url}"
+    }
+  }
+}

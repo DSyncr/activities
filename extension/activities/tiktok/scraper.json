@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "pathRegex": "^/@[^/]+/video/" },
+      "emit": { "mode": "video", "context": "Watching a video", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/live" },
+      "emit": { "mode": "live", "context": "Watching a live stream", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/foryou" },
+      "emit": { "mode": "feed", "context": "Browsing For You", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/following" },
+      "emit": { "mode": "feed", "context": "Browsing Following", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

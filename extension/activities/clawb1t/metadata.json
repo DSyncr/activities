@@ -1,0 +1,35 @@
+{
+  "id": "clawb1t",
+  "name": "ClawB1t",
+  "description": "Shows when you are browsing clawb1t.com",
+  "category": "Website",
+  "icon": "🐾",
+  "logo": "logo.png",
+  "version": "1.0.1",
+  "author": "ClawB1t",
+  "urlPattern": "*://*.clawb1t.com/*",
+  "origins": [
+    "*://clawb1t.com/*",
+    "*://clawb1t.com",
+    "*://www.clawb1t.com/*",
+    "*://www.clawb1t.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Visit clawb1t.com",
+  "activityType": "WATCHING",
+  "settings": [
+    {
+      "key": "smallStatusStyle",
+      "type": "select",
+      "label": "Small status icon",
+      "description": "Discord small image asset and its hover text",
+      "default": "heart",
+      "options": [
+        { "value": "heart", "label": "Heart - Love from ClawB1t" },
+        { "value": "darkmiku", "label": "Dark Miku - Scary Miku" },
+        { "value": "mikuheart2", "label": "Miku Heart - Woooo Miku" }
+      ]
+    }
+  ]
+}

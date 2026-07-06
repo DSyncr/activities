@@ -1,0 +1,20 @@
+{
+  "id": "npm",
+  "name": "npm",
+  "description": "Shows package, search, or org page — not package names",
+  "category": "Development",
+  "icon": "📦",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://npmjs.com/*",
+  "origins": [
+    "*://npmjs.com/*",
+    "*://npmjs.com",
+    "*://www.npmjs.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open npm",
+  "activityType": "WATCHING"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "telegram",
+  "name": "Telegram",
+  "description": "Shows in a conversation — not contact or group names",
+  "category": "Social",
+  "icon": "✈️",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://web.telegram.org/*",
+  "origins": [
+    "*://web.telegram.org/*",
+    "*://web.telegram.org"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Telegram",
+  "activityType": "PLAYING"
+}

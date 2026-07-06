@@ -1,0 +1,46 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/questions/ask"
+                               },
+                      "emit":  {
+                                   "mode":  "ask",
+                                   "context":  "Asking a question",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/tags"
+                               },
+                      "emit":  {
+                                   "mode":  "tags",
+                                   "context":  "Browsing tags",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/users/"
+                               },
+                      "emit":  {
+                                   "mode":  "users",
+                                   "context":  "Viewing a profile",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "mastodon",
+  "name": "Mastodon",
+  "description": "Shows post, profile, or timeline mode plus your instance hostname",
+  "category": "Social",
+  "icon": "🐘",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://mastodon.social/*",
+  "origins": [
+    "*://mastodon.social/*",
+    "*://mastodon.social",
+    "*://mastodon.*/*",
+    "*://fosstodon.org/*",
+    "*://hachyderm.io/*",
+    "*://infosec.exchange/*",
+    "*://kolektiva.social/*",
+    "*://chaos.social/*",
+    "*://techhub.social/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Mastodon",
+  "activityType": "WATCHING"
+}

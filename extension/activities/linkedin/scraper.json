@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/messaging/" },
+      "emit": { "mode": "messaging", "context": "In messages", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/jobs/" },
+      "emit": { "mode": "jobs", "context": "Browsing jobs", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/learning/" },
+      "emit": { "mode": "learning", "context": "In LinkedIn Learning", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/in/" },
+      "emit": { "mode": "profile", "context": "Viewing a profile", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/company/" },
+      "emit": { "mode": "company", "context": "Viewing a company", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/search/results/" },
+      "emit": { "mode": "search", "context": "Searching LinkedIn", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/mynetwork/" },
+      "emit": { "mode": "network", "context": "Managing network", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/notifications/" },
+      "emit": { "mode": "notifications", "context": "Viewing notifications", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/feed/" },
+      "emit": { "mode": "feed", "context": "Browsing feed", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

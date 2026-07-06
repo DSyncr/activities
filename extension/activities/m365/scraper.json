@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "pollMs": 4000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "profiles": [
+    {
+      "id": "word",
+      "when": { "hostnameIncludes": "word.office" },
+      "rules": [],
+      "default": { "emit": { "mode": "word", "context": "Using Word", "pageUrl": "{url}" } }
+    },
+    {
+      "id": "excel",
+      "when": { "hostnameIncludes": "excel.office" },
+      "rules": [],
+      "default": { "emit": { "mode": "excel", "context": "Using Excel", "pageUrl": "{url}" } }
+    },
+    {
+      "id": "powerpoint",
+      "when": { "hostnameIncludes": "powerpoint.office" },
+      "rules": [],
+      "default": { "emit": { "mode": "powerpoint", "context": "Using PowerPoint", "pageUrl": "{url}" } }
+    },
+    {
+      "id": "onenote",
+      "when": { "hostnameIncludes": "onenote.office" },
+      "rules": [],
+      "default": { "emit": { "mode": "onenote", "context": "Using OneNote", "pageUrl": "{url}" } }
+    }
+  ],
+  "default": { "emit": { "mode": "browsing", "context": "Using Microsoft 365", "pageUrl": "{url}" } }
+}

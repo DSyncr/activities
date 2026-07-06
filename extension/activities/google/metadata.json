@@ -1,0 +1,65 @@
+{
+  "id": "google",
+  "name": "Google",
+  "description": "Privacy-first Google presence — opt in to show search queries and detailed product labels",
+  "category": "Productivity",
+  "icon": "🔍",
+  "logo": "logo.png",
+  "version": "1.1.1",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://www.google.com/*",
+  "origins": [
+    "*://www.google.com/*",
+    "*://google.com/*",
+    "*://www.google.de/*",
+    "*://www.google.co.uk/*",
+    "*://www.google.fr/*",
+    "*://www.google.ca/*",
+    "*://www.google.com.au/*",
+    "*://www.google.at/*",
+    "*://www.google.ch/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Google",
+  "activityType": "PLAYING",
+  "settings": [
+    { "type": "header", "label": "Privacy" },
+    {
+      "key": "showSearchQueries",
+      "type": "toggle",
+      "label": "Show search queries",
+      "description": "Include what you are searching for on Search, Maps, Images, and News",
+      "default": false
+    },
+    {
+      "key": "detailedPresence",
+      "type": "toggle",
+      "label": "Detailed presence",
+      "description": "Show specific Google products (Maps, Gmail, Images, etc.) instead of a generic \"Using Google\" label",
+      "default": false
+    },
+    {
+      "key": "shareBrowsing",
+      "type": "toggle",
+      "label": "Share browsing activity",
+      "description": "Show presence when on the Google homepage or other general pages",
+      "default": true
+    },
+    { "type": "header", "label": "Display" },
+    {
+      "key": "showButtons",
+      "type": "toggle",
+      "label": "Show page button",
+      "description": "Add an \"Open Google\" button linking to the current page",
+      "default": false
+    },
+    {
+      "key": "showArtwork",
+      "type": "toggle",
+      "label": "Show Google logo",
+      "description": "Display the Google logo as large artwork on Discord",
+      "default": true
+    }
+  ]
+}

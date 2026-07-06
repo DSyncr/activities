@@ -1,0 +1,19 @@
+{
+  "id": "codeberg",
+  "name": "Codeberg",
+  "description": "Shows repo activity type plus owner/repo path when browsing a repository",
+  "category": "Development",
+  "icon": "🏔️",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://codeberg.org/*",
+  "origins": [
+    "*://codeberg.org/*",
+    "*://codeberg.org"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Codeberg",
+  "activityType": "WATCHING"
+}

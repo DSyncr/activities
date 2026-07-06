@@ -1,0 +1,46 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/news/"
+                               },
+                      "emit":  {
+                                   "mode":  "article",
+                                   "context":  "Reading an article",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/forum/"
+                               },
+                      "emit":  {
+                                   "mode":  "forum",
+                                   "context":  "In the forum",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/certification/"
+                               },
+                      "emit":  {
+                                   "mode":  "certifications",
+                                   "context":  "Viewing certifications",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

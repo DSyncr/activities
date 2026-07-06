@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "pathRegex": "^/client/[A-Z0-9]+/D[A-Z0-9]+" },
+      "emit": { "mode": "dm", "context": "In a direct message", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/client/[A-Z0-9]+/[CG][A-Z0-9]+" },
+      "emit": { "mode": "channel", "context": "In a channel", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/client/[A-Z0-9]+/[A-Z0-9]" },
+      "emit": { "mode": "channel", "context": "In a channel", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/client/[A-Z0-9]+/?$" },
+      "emit": { "mode": "workspace", "context": "In a workspace", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

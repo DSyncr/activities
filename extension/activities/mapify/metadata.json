@@ -1,0 +1,19 @@
+{
+  "id": "mapify",
+  "name": "Mapify",
+  "description": "Shows Mapify module and sub-page like tasks, calendar, habits, or settings",
+  "category": "Productivity",
+  "icon": "🧭",
+  "logo": "logo.png",
+  "version": "1.1.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://mapify.gg/*",
+  "origins": [
+    "*://mapify.gg/*",
+    "*://mapify.gg"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Mapify",
+  "activityType": "PLAYING"
+}

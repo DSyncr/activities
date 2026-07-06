@@ -1,0 +1,20 @@
+{
+  "id": "plex",
+  "name": "Plex",
+  "description": "Shows watching or browsing movies, TV, or music — not titles",
+  "category": "Video",
+  "icon": "🟡",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://app.plex.tv/*",
+  "origins": [
+    "*://app.plex.tv/*",
+    "*://app.plex.tv",
+    "*://plex.tv/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Plex",
+  "activityType": "WATCHING"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "amazon",
+  "name": "Amazon",
+  "description": "Shows browsing, search, or product view — the section you are in, not item names",
+  "category": "Shopping",
+  "icon": "📦",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://www.amazon.com/*",
+  "origins": [
+    "*://www.amazon.com/*",
+    "*://amazon.com/*",
+    "*://smile.amazon.com/*",
+    "*://www.amazon.co.uk/*",
+    "*://amazon.co.uk/*",
+    "*://www.amazon.de/*",
+    "*://www.amazon.ca/*",
+    "*://www.amazon.fr/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Amazon",
+  "activityType": "PLAYING"
+}

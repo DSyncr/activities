@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/t/" },
+      "emit": { "mode": "post", "context": "Viewing a thread", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/search" },
+      "emit": { "mode": "search", "context": "Searching", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

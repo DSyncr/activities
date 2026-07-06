@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": {
+        "any": [
+          { "selectorExists": ["[data-testid='composer-input']", "[aria-label='Message Copilot']"] },
+          { "selectorExists": ["cib-chat-turn", "cib-conversation"] }
+        ]
+      },
+      "emit": { "mode": "chatting", "context": "Chatting with Copilot", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

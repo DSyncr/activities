@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/item" },
+      "emit": { "mode": "item", "context": "Reading a story", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/user" },
+      "emit": { "mode": "user", "context": "Viewing a profile", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "newest" },
+      "emit": { "mode": "newest", "context": "Browsing newest", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "show" },
+      "emit": { "mode": "show", "context": "Browsing Show HN", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "ask" },
+      "emit": { "mode": "ask", "context": "Browsing Ask HN", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "jobs" },
+      "emit": { "mode": "jobs", "context": "Browsing jobs", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

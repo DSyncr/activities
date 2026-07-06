@@ -1,0 +1,32 @@
+{
+    "version":  2,
+    "pollMs":  5000,
+    "changeDetection":  {
+                            "seekThreshold":  10,
+                            "compareFields":  [
+                                                  "title",
+                                                  "artist",
+                                                  "isLive",
+                                                  "streamer",
+                                                  "playLabel",
+                                                  "path",
+                                                  "pageTitle"
+                                              ],
+                            "playbackFields":  {
+                                                   "time":  "currentTime"
+                                               }
+                        },
+    "rules":  [
+
+              ],
+    "fallback":  {
+                     "emit":  {
+                                  "browsing":  true
+                              }
+                 },
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

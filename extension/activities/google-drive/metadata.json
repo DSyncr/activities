@@ -1,0 +1,19 @@
+{
+  "id": "google-drive",
+  "name": "Google Drive",
+  "description": "Shows Drive section: folder, Shared drives, Shared with me, or Trash",
+  "category": "Productivity",
+  "icon": "☁️",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://drive.google.com/*",
+  "origins": [
+    "*://drive.google.com/*",
+    "*://drive.google.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Google Drive",
+  "activityType": "PLAYING"
+}

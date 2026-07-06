@@ -1,0 +1,20 @@
+{
+  "id": "freecodecamp",
+  "name": "freeCodeCamp",
+  "description": "Shows challenge, article, forum, or certifications section",
+  "category": "Development",
+  "icon": "🔥",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://freecodecamp.org/*",
+  "origins": [
+    "*://freecodecamp.org/*",
+    "*://freecodecamp.org",
+    "*://www.freecodecamp.org/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open freeCodeCamp",
+  "activityType": "PLAYING"
+}

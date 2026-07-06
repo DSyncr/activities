@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/design/" },
+      "emit": { "mode": "designing", "context": "Creating a design", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/brand/" },
+      "emit": { "mode": "brand", "context": "Using Brand Kit", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

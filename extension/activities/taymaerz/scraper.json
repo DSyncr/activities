@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "profiles": [
+    {
+      "id": "humngry",
+      "when": { "hostnameIncludes": "humngry" },
+      "rules": [
+        {
+          "when": { "pathIncludes": "/log" },
+          "emit": { "mode": "humngry_log", "context": "Logging a meal", "pageUrl": "{url}" }
+        },
+        {
+          "when": { "pathIncludes": "/stats" },
+          "emit": { "mode": "humngry_stats", "context": "Viewing meal stats", "pageUrl": "{url}" }
+        }
+      ],
+      "default": { "emit": { "mode": "humngry", "context": "Tracking meals", "pageUrl": "{url}" } }
+    },
+    {
+      "id": "weather",
+      "when": { "hostnameIncludes": "weather.taymaerz" },
+      "rules": [],
+      "default": { "emit": { "mode": "weather", "context": "Checking the weather", "pageUrl": "{url}" } }
+    },
+    {
+      "id": "zest",
+      "when": { "hostnameIncludes": "zest" },
+      "rules": [
+        {
+          "when": { "searchParam": { "q": "*" } },
+          "emit": { "mode": "zest_searching", "context": "Searching", "pageUrl": "{url}" }
+        }
+      ],
+      "default": { "emit": { "mode": "zest", "context": "Using Zest Search", "pageUrl": "{url}" } }
+    },
+    {
+      "id": "rm-bg",
+      "when": { "hostnameIncludes": "rm-bg" },
+      "rules": [],
+      "default": { "emit": { "mode": "rm_bg", "context": "Removing image backgrounds", "pageUrl": "{url}" } }
+    },
+    {
+      "id": "8mb",
+      "when": { "hostnameIncludes": "8mb" },
+      "rules": [],
+      "default": { "emit": { "mode": "compress", "context": "Compressing a video", "pageUrl": "{url}" } }
+    },
+    {
+      "id": "zip",
+      "when": { "hostnameIncludes": "zip.maerz" },
+      "rules": [],
+      "default": { "emit": { "mode": "upload", "context": "Uploading files", "pageUrl": "{url}" } }
+    },
+    {
+      "id": "gayshit",
+      "when": { "hostnameIncludes": "gayshit" },
+      "rules": [],
+      "default": { "emit": { "mode": "upload", "context": "Uploading files", "pageUrl": "{url}" } }
+    }
+  ],
+  "default": { "emit": { "mode": "portfolio", "context": "Browsing Tay's portfolio", "pageUrl": "{url}" } }
+}

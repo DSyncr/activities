@@ -1,0 +1,27 @@
+{
+  "id": "cloudflare",
+  "name": "Cloudflare",
+  "description": "Shows dashboard area and section like DNS, Workers, Zero Trust, or docs",
+  "category": "Developer",
+  "icon": "☁️",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://*.cloudflare.com/*",
+  "origins": [
+    "*://dash.cloudflare.com/*",
+    "*://dash.cloudflare.com",
+    "*://one.dash.cloudflare.com/*",
+    "*://one.dash.cloudflare.com",
+    "*://developers.cloudflare.com/*",
+    "*://developers.cloudflare.com",
+    "*://www.cloudflare.com/*",
+    "*://www.cloudflare.com",
+    "*://cloudflare.com/*",
+    "*://cloudflare.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Cloudflare",
+  "activityType": "PLAYING"
+}

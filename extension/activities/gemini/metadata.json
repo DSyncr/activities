@@ -1,0 +1,19 @@
+{
+  "id": "gemini",
+  "name": "Gemini",
+  "description": "Shows in a conversation — not prompts or chat content",
+  "category": "Productivity",
+  "icon": "🤖",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://gemini.google.com/*",
+  "origins": [
+    "*://gemini.google.com/*",
+    "*://gemini.google.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Gemini",
+  "activityType": "PLAYING"
+}

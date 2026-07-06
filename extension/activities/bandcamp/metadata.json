@@ -1,0 +1,20 @@
+{
+  "id": "bandcamp",
+  "name": "Bandcamp",
+  "description": "Shows album, discover, or search mode",
+  "category": "Music",
+  "icon": "🎵",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://bandcamp.com/*",
+  "origins": [
+    "*://bandcamp.com/*",
+    "*://bandcamp.com",
+    "*://*.bandcamp.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Bandcamp",
+  "activityType": "PLAYING"
+}

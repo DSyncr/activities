@@ -1,0 +1,19 @@
+{
+  "id": "mistral",
+  "name": "Mistral",
+  "description": "Shows in a conversation — not prompts or chat content",
+  "category": "AI",
+  "icon": "🤖",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://chat.mistral.ai/*",
+  "origins": [
+    "*://chat.mistral.ai/*",
+    "*://chat.mistral.ai"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Mistral",
+  "activityType": "PLAYING"
+}

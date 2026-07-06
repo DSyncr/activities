@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "rules": [
+    {
+      "emit": {
+        "title": "{pageTitle}",
+        "thumbnailUrl": "{ogImage}",
+        "state": "mwyeows personal site",
+        "pageUrl": "{url}",
+        "buttonLabel": "Open page"
+      },
+      "extract": {
+        "pageTitle": {
+          "title": {}
+        },
+        "ogImage": {
+          "metaContent": "og:image"
+        }
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "browsing": true,
+      "browsingContext": "Browsing"
+    }
+  },
+  "fallback": {
+    "emit": {
+      "browsing": true,
+      "browsingContext": "Browsing"
+    }
+  }
+}

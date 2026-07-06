@@ -1,0 +1,28 @@
+{
+  "id": "wamellow",
+  "name": "Wamellow",
+  "description": "Shows Wamellow page, dashboard tab, or doc topic from the page title",
+  "category": "Website",
+  "icon": "🌙",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://wamellow.com/*",
+  "origins": [
+    "*://wamellow.com/*",
+    "*://wamellow.com",
+    "*://www.wamellow.com/*",
+    "*://www.wamellow.com",
+    "*://status.wamellow.com/*",
+    "*://status.wamellow.com"
+  ],
+  "fetchOrigins": [
+    "https://wamellow.com",
+    "https://www.wamellow.com",
+    "https://status.wamellow.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Visit wamellow.com",
+  "activityType": "WATCHING"
+}

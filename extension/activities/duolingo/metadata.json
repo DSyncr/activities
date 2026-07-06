@@ -1,0 +1,20 @@
+{
+  "id": "duolingo",
+  "name": "Duolingo",
+  "description": "Shows lesson, practice, story, leaderboard, or profile",
+  "category": "Education",
+  "icon": "🦉",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://duolingo.com/*",
+  "origins": [
+    "*://duolingo.com/*",
+    "*://duolingo.com",
+    "*://www.duolingo.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Duolingo",
+  "activityType": "PLAYING"
+}

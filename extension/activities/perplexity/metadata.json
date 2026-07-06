@@ -1,0 +1,21 @@
+{
+  "id": "perplexity",
+  "name": "Perplexity",
+  "description": "Shows reading an answer or browsing — not queries or answer text",
+  "category": "Productivity",
+  "icon": "🔍",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://www.perplexity.ai/*",
+  "origins": [
+    "*://www.perplexity.ai/*",
+    "*://www.perplexity.ai",
+    "*://perplexity.ai/*",
+    "*://perplexity.ai"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Perplexity",
+  "activityType": "PLAYING"
+}

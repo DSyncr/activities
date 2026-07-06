@@ -1,0 +1,46 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/work"
+                               },
+                      "emit":  {
+                                   "mode":  "shared",
+                                   "context":  "Viewing shared files",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/photos"
+                               },
+                      "emit":  {
+                                   "mode":  "photos",
+                                   "context":  "Browsing photos",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/transfer/"
+                               },
+                      "emit":  {
+                                   "mode":  "transfer",
+                                   "context":  "Sharing a file",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

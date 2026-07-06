@@ -1,0 +1,19 @@
+{
+  "id": "replit",
+  "name": "Replit",
+  "description": "Shows editing or creating a Repl, or browsing templates — not project names",
+  "category": "Development",
+  "icon": "💻",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://replit.com/*",
+  "origins": [
+    "*://replit.com/*",
+    "*://replit.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Replit",
+  "activityType": "PLAYING"
+}

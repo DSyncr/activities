@@ -1,0 +1,79 @@
+{
+  "id": "neolobby",
+  "name": "Neolobby",
+  "description": "Privacy-first Neolobby presence — opt in to show profile pictures, usernames, posts, and search terms",
+  "category": "Social",
+  "icon": "💬",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://neolobby.net/*",
+  "origins": [
+    "*://neolobby.net/*",
+    "*://neolobby.net"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Neolobby",
+  "activityType": "WATCHING",
+  "settings": [
+    { "type": "header", "label": "Privacy" },
+    {
+      "key": "showUsernames",
+      "type": "toggle",
+      "label": "Show usernames",
+      "description": "Include @handles for profiles, posts, and chats",
+      "default": false
+    },
+    {
+      "key": "showDisplayNames",
+      "type": "toggle",
+      "label": "Show display names",
+      "description": "Include profile display names in your presence",
+      "default": false
+    },
+    {
+      "key": "showProfilePictures",
+      "type": "toggle",
+      "label": "Show profile pictures",
+      "description": "Use avatars as Discord artwork when viewing profiles, posts, or chats",
+      "default": false
+    },
+    {
+      "key": "showPostContent",
+      "type": "toggle",
+      "label": "Show post content",
+      "description": "Include post text when viewing a post",
+      "default": false
+    },
+    {
+      "key": "showSearchQueries",
+      "type": "toggle",
+      "label": "Show search queries",
+      "description": "Include explore and profile search terms",
+      "default": false
+    },
+    {
+      "key": "detailedBrowsing",
+      "type": "toggle",
+      "label": "Detailed page labels",
+      "description": "Show specific pages like Home, Explore, or Notifications instead of generic \"Browsing Neolobby\"",
+      "default": false
+    },
+    {
+      "key": "shareBrowsing",
+      "type": "toggle",
+      "label": "Share browsing activity",
+      "description": "Show presence when browsing feeds, settings, and other non-profile pages",
+      "default": true
+    },
+    { "type": "header", "label": "Display" },
+    {
+      "key": "showButtons",
+      "type": "toggle",
+      "label": "Show page button",
+      "description": "Add an \"Open Neolobby\" button linking to the current page",
+      "default": false
+    }
+  ]
+}

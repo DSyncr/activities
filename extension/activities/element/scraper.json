@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "profiles": [
+    {
+      "id": "element-web",
+      "when": { "selectorExists": ["#matrixchat"] },
+      "rules": [
+        {
+          "when": {
+            "any": [
+              { "selectorExists": [".mx_MessageComposer"] },
+              { "selectorExists": [".mx_RoomView_body"] }
+            ]
+          },
+          "emit": { "mode": "room", "context": "In a room", "pageUrl": "{url}" }
+        },
+        {
+          "when": { "selectorExists": [".mx_SpaceHierarchy", "[data-testid='space-panel']"] },
+          "emit": { "mode": "space", "context": "Browsing a space", "pageUrl": "{url}" }
+        }
+      ],
+      "default": { "emit": { "mode": "browsing", "context": "Browsing Element", "pageUrl": "{url}" } }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "reboot-radio",
+  "name": "Reboot Radio",
+  "description": "Shows song title, artist, album art, DJ, listeners, and playback progress",
+  "category": "Music",
+  "icon": "📻",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://rebootradio.uk/*",
+  "origins": [
+    "*://rebootradio.uk/*",
+    "*://rebootradio.uk",
+    "*://www.rebootradio.uk/*"
+  ],
+  "fetchOrigins": [
+    "https://listen.rebootradio.uk"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Listen on Reboot Radio",
+  "activityType": "LISTENING TO"
+}

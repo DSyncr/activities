@@ -1,0 +1,20 @@
+{
+  "id": "miro",
+  "name": "Miro",
+  "description": "Shows in a board or using a template — not board names",
+  "category": "Productivity",
+  "icon": "🎨",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://miro.com/*",
+  "origins": [
+    "*://miro.com/*",
+    "*://miro.com",
+    "*://app.miro.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Miro",
+  "activityType": "PLAYING"
+}

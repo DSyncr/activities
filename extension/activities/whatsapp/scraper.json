@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": {
+    "compareFields": ["mode"]
+  },
+  "rules": [
+    {
+      "when": {
+        "any": [
+          { "selectorExists": ["[data-testid='conversation-panel-wrapper']"] },
+          { "selectorExists": ["#main [role='application']"] },
+          { "selectorExists": ["[data-testid='chat-list']"] }
+        ]
+      },
+      "emit": { "mode": "chatting", "context": "In a conversation", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

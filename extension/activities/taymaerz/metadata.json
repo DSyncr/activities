@@ -1,0 +1,24 @@
+{
+  "id": "taymaerz",
+  "name": "Tay's Projects",
+  "description": "Shows which Tay tool or page: portfolio, Humngry, weather, Zest, upload, and more",
+  "category": "Productivity",
+  "icon": "🛠️",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://taymaerz.de/*",
+  "origins": [
+    "*://taymaerz.de/*",
+    "*://taymaerz.de",
+    "*://*.taymaerz.de/*",
+    "*://zip.maerz.click/*",
+    "*://zip.maerz.click",
+    "*://woah.gayshit.wtf/*",
+    "*://woah.gayshit.wtf"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Visit",
+  "activityType": "PLAYING"
+}

@@ -1,0 +1,56 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/quiz/"
+                               },
+                      "emit":  {
+                                   "mode":  "quiz",
+                                   "context":  "Doing a quiz",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/programming/"
+                               },
+                      "emit":  {
+                                   "mode":  "programming",
+                                   "context":  "Working on an assignment",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/learn/"
+                               },
+                      "emit":  {
+                                   "mode":  "course",
+                                   "context":  "Browsing a course",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/professional-certificates/"
+                               },
+                      "emit":  {
+                                   "mode":  "degrees",
+                                   "context":  "Browsing degrees",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

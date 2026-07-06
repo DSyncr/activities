@@ -1,0 +1,131 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": {
+    "alwaysSendOn": ["section", "searchQuery"],
+    "compareFields": ["mode", "title", "section", "imageUrl", "searchQuery"]
+  },
+  "rules": [
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/w/index.php" },
+          { "pathIncludes": "/wiki/special:search" }
+        ]
+      },
+      "extract": {
+        "searchQuery": {
+          "coalesce": [
+            { "urlParam": "search" },
+            { "urlParam": "searchText" },
+            { "urlParam": "fulltext" },
+            { "selectorAttr": { "selector": "#searchText, input[name='search'], .cdx-search-input__input", "attr": "value" } }
+          ]
+        }
+      },
+      "emit": {
+        "mode": "search",
+        "searchQuery": "{searchQuery}",
+        "context": "Searching Wikipedia",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "all": [
+          { "pathIncludes": "/wiki/" },
+          {
+            "not": {
+              "any": [
+                { "pathIncludes": "/wiki/special:" },
+                { "pathIncludes": "/wiki/wikipedia:" },
+                { "pathIncludes": "/wiki/help:" },
+                { "pathIncludes": "/wiki/talk:" },
+                { "pathIncludes": "/wiki/file:" },
+                { "pathIncludes": "/wiki/category:" },
+                { "pathIncludes": "/wiki/portal:" },
+                { "pathIncludes": "/wiki/template:" },
+                { "pathIncludes": "/wiki/user:" },
+                { "pathIncludes": "/wiki/mediawiki:" },
+                { "pathIncludes": "/wiki/module:" },
+                { "pathIncludes": "/wiki/draft:" }
+              ]
+            }
+          }
+        ]
+      },
+      "extract": {
+        "titleRaw": { "metaContent": "og:title" },
+        "titleFromMeta": {
+          "regexReplace": {
+            "source": "{titleRaw}",
+            "pattern": "\\s+[-–—]\\s+Wikipedia$",
+            "replacement": "",
+            "flags": "i"
+          }
+        },
+        "titleSlug": { "pathRegex": "/wiki/([^#?/]+)", "group": 1 },
+        "titleFromSlug": {
+          "regexReplace": {
+            "source": "{titleSlug}",
+            "pattern": "_",
+            "replacement": " ",
+            "flags": "g"
+          }
+        },
+        "title": {
+          "coalesce": [
+            { "selectorText": "#firstHeading" },
+            { "selectorText": "h1.firstHeading" },
+            { "selectorText": ".mw-page-title-main" },
+            { "template": "{titleFromMeta}" },
+            { "template": "{titleFromSlug}" }
+          ]
+        },
+        "hashFragment": {
+          "regexReplace": {
+            "source": "{url}",
+            "pattern": "#([^#?]+)$",
+            "replacement": "$1"
+          }
+        },
+        "sectionRaw": {
+          "excludeIfIncludes": {
+            "source": "{hashFragment}",
+            "needles": ["wikipedia.org/", "http://", "https://"]
+          }
+        },
+        "section": {
+          "regexReplace": {
+            "source": "{sectionRaw}",
+            "pattern": "_",
+            "replacement": " ",
+            "flags": "g"
+          }
+        },
+        "imageUrl": {
+          "imageUrl": {
+            "coalesce": [
+              { "metaContent": "og:image" },
+              { "selectorAttr": { "selector": ".infobox img, .mw-parser-output .thumbinner img, .mw-content-ltr figure img", "attr": "src", "stripQuery": true } }
+            ],
+            "rejectIfIncludes": ["wikipedia-tagline", "wikipedia-wordmark", "wikimedia-button"]
+          }
+        }
+      },
+      "require": ["title"],
+      "emit": {
+        "mode": "article",
+        "title": "{title}",
+        "section": "{section}",
+        "imageUrl": "{imageUrl}",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "browsing": true
+    }
+  }
+}

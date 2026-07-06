@@ -1,0 +1,20 @@
+{
+  "id": "kick",
+  "name": "Kick",
+  "description": "Shows streamer name when live, or browsing category and clips",
+  "category": "Video",
+  "icon": "🟢",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://kick.com/*",
+  "origins": [
+    "*://kick.com/*",
+    "*://www.kick.com/*",
+    "*://kick.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Kick",
+  "activityType": "WATCHING"
+}

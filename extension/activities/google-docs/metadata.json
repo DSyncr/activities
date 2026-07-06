@@ -1,0 +1,19 @@
+{
+  "id": "google-docs",
+  "name": "Google Docs",
+  "description": "Shows Docs, Sheets, Slides, or Forms — not document names",
+  "category": "Productivity",
+  "icon": "📄",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://docs.google.com/*",
+  "origins": [
+    "*://docs.google.com/*",
+    "*://docs.google.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Google Docs",
+  "activityType": "PLAYING"
+}

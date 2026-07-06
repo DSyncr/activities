@@ -1,0 +1,19 @@
+{
+  "id": "mwyeow",
+  "name": "mwyeow.shig.gay",
+  "description": "Angel's personal website",
+  "category": "Website",
+  "icon": "🔌",
+  "version": "1.0.0",
+  "author": "Test Mode",
+  "scraper": "remote",
+  "origins": [
+    "*://mwyeow.shig.gay/*",
+    "*://mwyeow.shig.gay"
+  ],
+  "minEngineVersion": "2.2.0",
+  "urlPattern": "*://mwyeow.shig.gay/*",
+  "activityType": "WATCHING",
+  "buttonLabel": "Open page",
+  "logo": "logo.jpg"
+}

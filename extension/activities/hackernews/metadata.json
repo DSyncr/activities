@@ -1,0 +1,19 @@
+{
+  "id": "hackernews",
+  "name": "Hacker News",
+  "description": "Shows reading a story, profile, newest, Show HN, Ask HN, or jobs",
+  "category": "Development",
+  "icon": "🟠",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://news.ycombinator.com/*",
+  "origins": [
+    "*://news.ycombinator.com/*",
+    "*://news.ycombinator.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Hacker News",
+  "activityType": "WATCHING"
+}

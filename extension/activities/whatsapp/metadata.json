@@ -1,0 +1,19 @@
+{
+  "id": "whatsapp",
+  "name": "WhatsApp",
+  "description": "Shows in a conversation — not contact or group names",
+  "category": "Social",
+  "icon": "💬",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://web.whatsapp.com/*",
+  "origins": [
+    "*://web.whatsapp.com/*",
+    "*://web.whatsapp.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open WhatsApp",
+  "activityType": "PLAYING"
+}

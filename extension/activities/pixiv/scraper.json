@@ -1,0 +1,46 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/users/"
+                               },
+                      "emit":  {
+                                   "mode":  "user",
+                                   "context":  "Viewing a profile",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/ranking.php"
+                               },
+                      "emit":  {
+                                   "mode":  "ranking",
+                                   "context":  "Browsing rankings",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/novel/"
+                               },
+                      "emit":  {
+                                   "mode":  "novel",
+                                   "context":  "Reading a novel",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

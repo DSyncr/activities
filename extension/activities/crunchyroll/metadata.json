@@ -1,0 +1,120 @@
+{
+  "id": "crunchyroll",
+  "name": "Crunchyroll",
+  "description": "Shows anime title, season and episode, cover art, and playback progress",
+  "category": "Streaming",
+  "icon": "🍥",
+  "logo": "logo.png",
+  "version": "1.3.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://www.crunchyroll.com/*",
+  "origins": [
+    "*://www.crunchyroll.com/*",
+    "*://crunchyroll.com/*"
+  ],
+  "fetchOrigins": [
+    "https://www.crunchyroll.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.1.0",
+  "buttonLabel": "Watch on Crunchyroll",
+  "activityType": "WATCHING",
+  "settings": [
+    { "type": "header", "label": "What's shown" },
+    {
+      "key": "showSeriesTitle",
+      "type": "toggle",
+      "label": "Show series title",
+      "description": "Include the anime or series name in your presence",
+      "default": true
+    },
+    {
+      "key": "showSeasonEpisode",
+      "type": "toggle",
+      "label": "Show season & episode",
+      "description": "Include season and episode numbers (e.g. S1 · E3)",
+      "default": true
+    },
+    {
+      "key": "showEpisodeTitle",
+      "type": "toggle",
+      "label": "Show episode title",
+      "description": "Include the episode name in the status line",
+      "default": true
+    },
+    {
+      "key": "showSearchQueries",
+      "type": "toggle",
+      "label": "Show search queries",
+      "description": "Include what you are searching for on Crunchyroll",
+      "default": true
+    },
+    { "type": "header", "label": "Artwork" },
+    {
+      "key": "useAnilistArt",
+      "type": "toggle",
+      "label": "Use AniList cover art",
+      "description": "Fetch high-quality cover art from AniList instead of the Crunchyroll logo",
+      "default": true
+    },
+    { "type": "header", "label": "Playback" },
+    {
+      "key": "showProgress",
+      "type": "toggle",
+      "label": "Show playback progress",
+      "description": "Show elapsed time on Discord",
+      "default": true
+    },
+    {
+      "key": "showSmallStatus",
+      "type": "toggle",
+      "label": "Show play/pause icon",
+      "description": "Small status icon for playing or paused",
+      "default": true
+    },
+    {
+      "key": "hideWhenPaused",
+      "type": "toggle",
+      "label": "Hide when paused",
+      "description": "Clear Discord presence while playback is paused",
+      "default": false
+    },
+    {
+      "key": "showRichMetadata",
+      "type": "toggle",
+      "label": "Rich metadata",
+      "description": "Send cover art and title to Discord's listening UI metadata",
+      "default": true
+    },
+    { "type": "header", "label": "Browsing" },
+    {
+      "key": "shareBrowsing",
+      "type": "toggle",
+      "label": "Share browsing activity",
+      "description": "Show presence when browsing outside of watching or search",
+      "default": true
+    },
+    {
+      "key": "detailedBrowsing",
+      "type": "toggle",
+      "label": "Detailed browsing labels",
+      "description": "Show specific pages like Watchlist or Discover instead of generic \"Browsing Crunchyroll\"",
+      "default": true
+    },
+    { "type": "header", "label": "Buttons" },
+    {
+      "key": "showWatchButton",
+      "type": "toggle",
+      "label": "Show watch button",
+      "description": "Add a button linking to the current episode",
+      "default": true
+    },
+    {
+      "key": "showSeriesButton",
+      "type": "toggle",
+      "label": "Show series button",
+      "description": "Add a button linking to the series page",
+      "default": true
+    }
+  ]
+}

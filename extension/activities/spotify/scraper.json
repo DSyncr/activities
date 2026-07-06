@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "pollMs": 4000,
+  "changeDetection": { "compareFields": ["mode", "trackInfo"] },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/track/" },
+      "extract": { "details": { "title": { "stripSuffix": " | Spotify" } } },
+      "emit": { "mode": "track", "details": "{details}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/playlist/" },
+      "extract": { "details": { "title": { "stripSuffix": " | Spotify" } } },
+      "emit": { "mode": "playlist", "details": "{details}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/album/" },
+      "extract": { "details": { "title": { "stripSuffix": " | Spotify" } } },
+      "emit": { "mode": "album", "details": "{details}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/artist/" },
+      "extract": { "details": { "title": { "stripSuffix": " | Spotify" } } },
+      "emit": { "mode": "artist", "details": "{details}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/episode/" },
+      "extract": { "details": { "title": { "stripSuffix": " | Spotify" } } },
+      "emit": { "mode": "podcast", "details": "{details}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/podcast/" },
+      "extract": { "details": { "title": { "stripSuffix": " | Spotify" } } },
+      "emit": { "mode": "podcast", "details": "{details}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/search" },
+      "emit": { "mode": "search", "context": "Searching", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "mode": "listening", "context": "Using Spotify", "pageUrl": "{url}" } }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dsyncr",
+  "name": "Syncr",
+  "description": "Shows which Syncr site page you are on from the URL path",
+  "category": "Website",
+  "icon": "🛰️",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://*.dsyncr.com/*",
+  "origins": [
+    "*://dsyncr.com/*",
+    "*://dsyncr.com",
+    "*://www.dsyncr.com/*",
+    "*://www.dsyncr.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Visit dsyncr.com",
+  "activityType": "WATCHING"
+}

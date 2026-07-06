@@ -1,0 +1,20 @@
+{
+  "id": "tiktok",
+  "name": "TikTok",
+  "description": "Shows watching video or live, or browsing the feed — not titles or usernames",
+  "category": "Video",
+  "icon": "🎵",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://www.tiktok.com/*",
+  "origins": [
+    "*://www.tiktok.com/*",
+    "*://tiktok.com/*",
+    "*://tiktok.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open TikTok",
+  "activityType": "WATCHING"
+}

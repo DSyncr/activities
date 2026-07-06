@@ -1,0 +1,19 @@
+{
+  "id": "geforcenow",
+  "name": "GeForce NOW",
+  "description": "Shows playing a game or browsing your library — not game titles",
+  "category": "Gaming",
+  "icon": "🎮",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://play.geforcenow.com/*",
+  "origins": [
+    "*://play.geforcenow.com/*",
+    "*://play.geforcenow.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open GeForce NOW",
+  "activityType": "PLAYING"
+}

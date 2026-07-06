@@ -1,0 +1,20 @@
+{
+  "id": "mubi",
+  "name": "MUBI",
+  "description": "Shows watching a film, viewing a film page, or browsing the showing",
+  "category": "Video",
+  "icon": "🎞️",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://mubi.com/*",
+  "origins": [
+    "*://mubi.com/*",
+    "*://mubi.com",
+    "*://www.mubi.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open MUBI",
+  "activityType": "WATCHING"
+}

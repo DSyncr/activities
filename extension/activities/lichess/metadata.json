@@ -1,0 +1,19 @@
+{
+  "id": "lichess",
+  "name": "Lichess",
+  "description": "Shows playing, puzzles, analysis, tournament, study, or learning",
+  "category": "Gaming",
+  "icon": "♟️",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://lichess.org/*",
+  "origins": [
+    "*://lichess.org/*",
+    "*://lichess.org"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Lichess",
+  "activityType": "PLAYING"
+}

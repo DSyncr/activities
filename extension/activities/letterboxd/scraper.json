@@ -1,0 +1,56 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathRegex":  "^/[^/]+/?$"
+                               },
+                      "emit":  {
+                                   "mode":  "profile",
+                                   "context":  "Viewing a profile",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/list/"
+                               },
+                      "emit":  {
+                                   "mode":  "list",
+                                   "context":  "Viewing a list",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/diary/"
+                               },
+                      "emit":  {
+                                   "mode":  "diary",
+                                   "context":  "Viewing a diary",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/reviews/"
+                               },
+                      "emit":  {
+                                   "mode":  "reviews",
+                                   "context":  "Viewing reviews",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

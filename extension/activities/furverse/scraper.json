@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "pollMs": 5000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "rules": [
+    {
+      "when": { "pathIncludes": "#projects" },
+      "emit": { "mode": "projects", "context": "Browsing projects", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "#team" },
+      "emit": { "mode": "team", "context": "Viewing the team", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/privacy" },
+      "emit": { "mode": "privacy", "context": "Reading privacy policy", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/blog" },
+      "emit": { "mode": "blog", "context": "Reading the blog", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "mode": "browsing", "context": "Browsing Furverse", "pageUrl": "{url}" } }
+}

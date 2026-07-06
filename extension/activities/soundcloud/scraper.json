@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "pollMs": 4000,
+  "changeDetection": { "compareFields": ["mode", "trackInfo"] },
+  "rules": [
+    {
+      "when": { "pathRegex": "^/[^/]+/[^/]+$" },
+      "extract": {
+        "details": {
+          "coalesce": [
+            { "title": { "stripSuffix": " | Free Listening on SoundCloud" } },
+            { "title": { "stripSuffix": " | SoundCloud" } },
+            { "literal": "" }
+          ]
+        }
+      },
+      "emit": { "mode": "track", "details": "{details}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathRegex": "^/[^/]+/?$" },
+      "extract": {
+        "details": {
+          "coalesce": [
+            { "title": { "stripSuffix": " | Free Listening on SoundCloud" } },
+            { "title": { "stripSuffix": " | SoundCloud" } },
+            { "literal": "" }
+          ]
+        }
+      },
+      "emit": { "mode": "profile", "details": "{details}", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/search" },
+      "emit": { "mode": "search", "context": "Searching", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/stream" },
+      "emit": { "mode": "stream", "context": "Browsing the stream", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "mode": "browsing", "context": "Using SoundCloud", "pageUrl": "{url}" } }
+}

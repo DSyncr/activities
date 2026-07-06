@@ -1,0 +1,282 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "events": [
+    "yt-navigate-finish"
+  ],
+  "changeDetection": {
+    "seekThreshold": 3,
+    "playbackResyncMs": 8000,
+    "playbackResetThreshold": 3,
+    "alwaysSendOn": ["paused", "videoId", "duration", "isAd"],
+    "compareFields": [
+      "title",
+      "channelName",
+      "paused",
+      "thumbnailUrl",
+      "videoId",
+      "duration",
+      "isAd",
+      "browsingContext",
+      "searchQuery",
+      "playlistTitle",
+      "chapterTitle",
+      "isLive",
+      "mode"
+    ],
+    "playbackFields": {
+      "time": "currentTime",
+      "paused": "paused"
+    }
+  },
+  "rules": [
+    {
+      "when": { "pathIncludes": "/watch" },
+      "extract": {
+        "videoId": { "urlParam": "v" },
+        "title": {
+          "coalesce": [
+            { "selectorText": "h1.ytd-watch-metadata yt-formatted-string" },
+            { "selectorText": "h1 yt-formatted-string.ytd-watch-metadata" },
+            { "title": { "stripSuffix": " - YouTube" } }
+          ]
+        },
+        "channelName": {
+          "coalesce": [
+            { "selectorText": "ytd-channel-name a" },
+            { "selectorText": "#channel-name a" },
+            { "selectorText": "ytd-video-owner-renderer a" }
+          ]
+        },
+        "channelUrl": {
+          "coalesce": [
+            {
+              "selectorAttr": {
+                "selector": "ytd-channel-name a, #channel-name a, ytd-video-owner-renderer a",
+                "attr": "href",
+                "stripQuery": true
+              }
+            }
+          ]
+        },
+        "channelAvatarUrl": {
+          "coalesce": [
+            { "selectorAttr": { "selector": "ytd-video-owner-renderer #avatar img", "attr": "src" } },
+            { "selectorAttr": { "selector": "ytd-channel-name yt-img-shadow img", "attr": "src" } }
+          ]
+        },
+        "playlistTitle": {
+          "coalesce": [
+            { "selectorText": "ytd-playlist-panel-renderer #title" },
+            { "selectorText": "ytd-playlist-panel-renderer yt-formatted-string" }
+          ]
+        },
+        "chapterTitle": {
+          "coalesce": [
+            { "selectorText": "ytd-engagement-panel-section-list-item-renderer[selected] #title" },
+            { "selectorText": "ytd-macro-markers-list-item-renderer[selected] #title" }
+          ]
+        },
+        "viewCount": {
+          "coalesce": [
+            { "selectorText": "ytd-video-view-count-renderer span" },
+            { "selectorText": "#info-strings yt-formatted-string" }
+          ]
+        },
+        "isLiveStream": { "helper": "youtube.isLive" },
+        "thumb": {
+          "template": "https://i.ytimg.com/vi/{videoId}/hqdefault.jpg"
+        },
+        "playback": {
+          "helper": "youtube.playerPlayback"
+        }
+      },
+      "require": ["title"],
+      "emit": {
+        "mode": "watching",
+        "title": "{title}",
+        "channelName": "{channelName}",
+        "channelUrl": "{channelUrl}",
+        "channelAvatarUrl": "{channelAvatarUrl}",
+        "thumbnailUrl": "{thumb}",
+        "videoId": "{videoId}",
+        "playlistTitle": "{playlistTitle}",
+        "chapterTitle": "{chapterTitle}",
+        "viewCount": "{viewCount}",
+        "isLive": "{isLiveStream}",
+        "isAd": "{playback.isAd}",
+        "currentTime": "{playback.currentTime}",
+        "duration": "{playback.duration}",
+        "paused": "{playback.paused}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "/shorts/[^/]+" },
+      "extract": {
+        "videoId": { "helper": "youtube.shortsVideoId" },
+        "title": {
+          "coalesce": [
+            { "selectorText": "h1.ytd-watch-metadata yt-formatted-string" },
+            { "selectorText": "yt-formatted-string.ytd-shorts-title" },
+            { "selectorText": "h2.ytd-reel-video-renderer" }
+          ]
+        },
+        "channelName": {
+          "coalesce": [
+            { "selectorText": "ytd-channel-name a" },
+            { "selectorText": "ytd-reel-video-renderer a.yt-simple-endpoint" },
+            { "selectorText": "ytd-video-owner-renderer a" }
+          ]
+        },
+        "channelUrl": {
+          "selectorAttr": {
+            "selector": "ytd-channel-name a, ytd-reel-video-renderer a.yt-simple-endpoint, ytd-video-owner-renderer a",
+            "attr": "href",
+            "stripQuery": true
+          }
+        },
+        "channelAvatarUrl": {
+          "coalesce": [
+            { "selectorAttr": { "selector": "ytd-video-owner-renderer #avatar img", "attr": "src" } },
+            { "selectorAttr": { "selector": "ytd-channel-name yt-img-shadow img", "attr": "src" } }
+          ]
+        },
+        "thumb": {
+          "template": "https://i.ytimg.com/vi/{videoId}/hqdefault.jpg"
+        },
+        "playback": {
+          "helper": "youtube.playerPlayback"
+        }
+      },
+      "require": ["title"],
+      "emit": {
+        "mode": "shorts",
+        "isShorts": true,
+        "title": "{title}",
+        "channelName": "{channelName}",
+        "channelUrl": "{channelUrl}",
+        "channelAvatarUrl": "{channelAvatarUrl}",
+        "thumbnailUrl": "{thumb}",
+        "videoId": "{videoId}",
+        "isAd": "{playback.isAd}",
+        "currentTime": "{playback.currentTime}",
+        "duration": "{playback.duration}",
+        "paused": "{playback.paused}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/results" },
+      "extract": {
+        "searchQuery": {
+          "coalesce": [
+            { "urlParam": "search_query" },
+            { "urlParam": "q" }
+          ]
+        },
+        "browsingContext": { "helper": "youtube.browsingContext" }
+      },
+      "emit": {
+        "browsing": true,
+        "mode": "search",
+        "searchQuery": "{searchQuery}",
+        "browsingContext": "{browsingContext}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathIncludes": "/playlist" },
+      "extract": {
+        "playlistTitle": {
+          "coalesce": [
+            { "selectorText": "ytd-playlist-header-renderer h1" },
+            { "selectorText": "yt-formatted-string.ytd-playlist-header-renderer" },
+            { "title": { "stripSuffix": " - YouTube" } }
+          ]
+        },
+        "channelName": {
+          "coalesce": [
+            { "selectorText": "ytd-channel-name a" },
+            { "selectorText": "ytd-playlist-header-renderer a" }
+          ]
+        },
+        "browsingContext": { "helper": "youtube.browsingContext" }
+      },
+      "emit": {
+        "browsing": true,
+        "mode": "playlist",
+        "playlistTitle": "{playlistTitle}",
+        "channelName": "{channelName}",
+        "browsingContext": "{browsingContext}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/@" },
+          { "pathIncludes": "/channel/" },
+          { "pathIncludes": "/c/" },
+          { "pathIncludes": "/user/" }
+        ]
+      },
+      "extract": {
+        "channelName": {
+          "coalesce": [
+            { "selectorText": "yt-dynamic-text-view-model h1" },
+            { "selectorText": "ytd-channel-name #text" },
+            { "selectorText": "ytd-channel-name yt-formatted-string" },
+            { "title": { "stripSuffix": " - YouTube" } }
+          ]
+        },
+        "channelUrl": {
+          "helper": "youtube.absUrl",
+          "args": { "path": "{path}" }
+        },
+        "channelAvatarUrl": {
+          "coalesce": [
+            { "selectorAttr": { "selector": "yt-img-shadow img", "attr": "src" } },
+            { "metaContent": "og:image" }
+          ]
+        },
+        "browsingContext": { "helper": "youtube.browsingContext" }
+      },
+      "emit": {
+        "browsing": true,
+        "mode": "channel",
+        "channelName": "{channelName}",
+        "channelUrl": "{channelUrl}",
+        "channelAvatarUrl": "{channelAvatarUrl}",
+        "browsingContext": "{browsingContext}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "not": {
+          "any": [
+            { "pathIncludes": "/watch" },
+            { "pathRegex": "/shorts/[^/]+" }
+          ]
+        }
+      },
+      "extract": {
+        "browsingContext": { "helper": "youtube.browsingContext" }
+      },
+      "emit": {
+        "browsing": true,
+        "mode": "browsing",
+        "browsingContext": "{browsingContext}",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "browsing": true,
+      "mode": "browsing",
+      "browsingContext": "YouTube"
+    }
+  }
+}

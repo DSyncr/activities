@@ -1,0 +1,20 @@
+{
+  "id": "facebook",
+  "name": "Facebook",
+  "description": "Shows messages, Marketplace, video, Groups, or Events — not names or posts",
+  "category": "Social",
+  "icon": "👥",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://www.facebook.com/*",
+  "origins": [
+    "*://www.facebook.com/*",
+    "*://facebook.com/*",
+    "*://facebook.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Facebook",
+  "activityType": "WATCHING"
+}

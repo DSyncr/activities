@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": {
+    "compareFields": ["mode"]
+  },
+  "rules": [
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/chat/" },
+          { "pathRegex": "^/project/" }
+        ]
+      },
+      "emit": { "mode": "in_conversation", "context": "In a conversation", "pageUrl": "{url}" }
+    },
+    {
+      "when": { "pathIncludes": "/new" },
+      "emit": { "mode": "new", "context": "Starting a new chat", "pageUrl": "{url}" }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

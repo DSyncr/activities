@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "pollMs": 3000,
+  "changeDetection": { "compareFields": ["mode"] },
+  "profiles": [
+    {
+      "id": "mastodon-instance",
+      "when": { "selectorExists": ["div#mastodon"] },
+      "rules": [
+        {
+          "when": { "pathRegex": "^/@[^/]+/\\d+" },
+          "emit": { "mode": "status", "context": "Viewing a post", "pageUrl": "{url}" }
+        },
+        {
+          "when": { "pathRegex": "^/@[^/]+/?$" },
+          "emit": { "mode": "profile", "context": "Viewing a profile", "pageUrl": "{url}" }
+        },
+        {
+          "when": {
+            "any": [
+              { "pathIncludes": "/home" },
+              { "pathIncludes": "/local" },
+              { "pathIncludes": "/public" },
+              { "pathIncludes": "/explore" }
+            ]
+          },
+          "emit": { "mode": "timeline", "context": "Browsing timeline", "pageUrl": "{url}" }
+        },
+        {
+          "when": { "pathIncludes": "/notifications" },
+          "emit": { "mode": "notifications", "context": "Viewing notifications", "pageUrl": "{url}" }
+        }
+      ],
+      "default": { "emit": { "mode": "browsing", "context": "Browsing Mastodon", "pageUrl": "{url}" } }
+    }
+  ],
+  "default": { "emit": { "browsing": true } }
+}

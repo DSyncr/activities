@@ -1,0 +1,19 @@
+{
+  "id": "dribbble",
+  "name": "Dribbble",
+  "description": "Shows viewing a shot, search, or jobs section",
+  "category": "Creative",
+  "icon": "🎯",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://dribbble.com/*",
+  "origins": [
+    "*://dribbble.com/*",
+    "*://dribbble.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Dribbble",
+  "activityType": "WATCHING"
+}

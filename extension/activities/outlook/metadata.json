@@ -1,0 +1,23 @@
+{
+  "id": "outlook",
+  "name": "Outlook",
+  "description": "Shows composing, reading, or browsing inbox — not subjects or senders",
+  "category": "Productivity",
+  "icon": "✉️",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://outlook.live.com/*",
+  "origins": [
+    "*://outlook.live.com/*",
+    "*://outlook.live.com",
+    "*://outlook.office.com/*",
+    "*://outlook.office365.com/*",
+    "*://outlook.office.com",
+    "*://outlook.office365.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Outlook",
+  "activityType": "PLAYING"
+}

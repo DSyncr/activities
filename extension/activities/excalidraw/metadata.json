@@ -1,0 +1,19 @@
+{
+  "id": "excalidraw",
+  "name": "Excalidraw",
+  "description": "Shows drawing or using Excalidraw",
+  "category": "Productivity",
+  "icon": "✏️",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://excalidraw.com/*",
+  "origins": [
+    "*://excalidraw.com/*",
+    "*://excalidraw.com"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Excalidraw",
+  "activityType": "PLAYING"
+}

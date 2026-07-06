@@ -1,0 +1,66 @@
+{
+    "version":  2,
+    "pollMs":  3000,
+    "changeDetection":  {
+                            "compareFields":  [
+                                                  "mode"
+                                              ]
+                        },
+    "rules":  [
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/live"
+                               },
+                      "emit":  {
+                                   "mode":  "live",
+                                   "context":  "Playing live chess",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/puzzles"
+                               },
+                      "emit":  {
+                                   "mode":  "puzzles",
+                                   "context":  "Solving puzzles",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/analysis"
+                               },
+                      "emit":  {
+                                   "mode":  "analysis",
+                                   "context":  "Analyzing a game",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/learn/"
+                               },
+                      "emit":  {
+                                   "mode":  "learn",
+                                   "context":  "Learning chess",
+                                   "pageUrl":  "{url}"
+                               }
+                  },
+                  {
+                      "when":  {
+                                   "pathIncludes":  "/openings"
+                               },
+                      "emit":  {
+                                   "mode":  "openings",
+                                   "context":  "Studying openings",
+                                   "pageUrl":  "{url}"
+                               }
+                  }
+              ],
+    "default":  {
+                    "emit":  {
+                                 "browsing":  true
+                             }
+                }
+}

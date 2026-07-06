@@ -1,0 +1,20 @@
+{
+  "id": "dropbox",
+  "name": "Dropbox",
+  "description": "Shows folder, shared files, photos, or file transfer section",
+  "category": "Productivity",
+  "icon": "📦",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://dropbox.com/*",
+  "origins": [
+    "*://dropbox.com/*",
+    "*://dropbox.com",
+    "*://www.dropbox.com/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Dropbox",
+  "activityType": "PLAYING"
+}

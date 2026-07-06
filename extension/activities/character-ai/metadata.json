@@ -1,0 +1,20 @@
+{
+  "id": "character-ai",
+  "name": "Character.AI",
+  "description": "Shows chatting or creating a character — not message content",
+  "category": "AI",
+  "icon": "🤖",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://character.ai/*",
+  "origins": [
+    "*://character.ai/*",
+    "*://character.ai",
+    "*://www.character.ai/*"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Open Character.AI",
+  "activityType": "PLAYING"
+}
