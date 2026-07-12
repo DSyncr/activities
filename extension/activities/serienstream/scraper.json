@@ -1,0 +1,258 @@
+{
+  "version": 2,
+  "pollMs": 2000,
+  "changeDetection": {
+    "alwaysSendOn": ["mode", "browsingContext", "searchQuery"],
+    "compareFields": [
+      "title",
+      "seriesTitle",
+      "seasonNumber",
+      "episodeNumber",
+      "episodeTitle"
+    ]
+  },
+  "rules": [
+    {
+      "when": { "pathRegex": "^/serie/[^/]+/staffel-\\d+/(?:episode|film|movie)-\\d+" },
+      "extract": {
+        "seriesSlug": { "pathRegex": "^/serie/([^/]+)", "group": 1 },
+        "seasonNumber": { "pathRegex": "/staffel-(\\d+)", "group": 1 },
+        "episodeNumber": { "pathRegex": "/(?:episode|film|movie)-(\\d+)", "group": 1 },
+        "ogTitle": { "metaContent": "og:title" },
+        "episodeHeading": {
+          "coalesce": [
+            { "selectorText": "article.text-light h2.h4" },
+            { "selectorText": "article h2" }
+          ]
+        },
+        "seriesTitle": {
+          "coalesce": [
+            { "selectorText": "h1.fw-bold" },
+            { "selectorText": "h1" },
+            {
+              "regexReplace": {
+                "source": "{ogTitle}",
+                "pattern": "^(.*?)\\s+S\\d+E\\d+\\s*\\|.*$",
+                "replacement": "$1"
+              }
+            },
+            {
+              "regexReplace": {
+                "source": "{ogTitle}",
+                "pattern": "\\s*\\|\\s*S\\.to\\s*$",
+                "replacement": ""
+              }
+            }
+          ]
+        },
+        "episodeTitle": {
+          "regexReplace": {
+            "source": "{episodeHeading}",
+            "pattern": "^\\s*S\\d+E\\d+:\\s*([^(]+?)\\s*(?:\\(.*\\))?\\s*$",
+            "replacement": "$1"
+          }
+        },
+        "synopsis": { "metaContent": "og:description" },
+        "seriesUrl": {
+          "regexReplace": {
+            "source": "{url}",
+            "pattern": "^(.*?/serie/[^/]+).*$",
+            "replacement": "$1"
+          }
+        }
+      },
+      "emit": {
+        "mode": "watching",
+        "title": "{seriesTitle}",
+        "seriesTitle": "{seriesTitle}",
+        "episodeTitle": "{episodeTitle}",
+        "seasonNumber": "{seasonNumber}",
+        "episodeNumber": "{episodeNumber}",
+        "synopsis": "{synopsis}",
+        "seriesUrl": "{seriesUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/serie/[^/]+/staffel-\\d+/?$" },
+      "extract": {
+        "ogTitle": { "metaContent": "og:title" },
+        "title": {
+          "coalesce": [
+            { "selectorText": "h1.fw-bold" },
+            { "selectorText": "h1" },
+            {
+              "regexReplace": {
+                "source": "{ogTitle}",
+                "pattern": "\\s*\\|\\s*S\\.to\\s*$",
+                "replacement": ""
+              }
+            }
+          ]
+        },
+        "seasonNumber": { "pathRegex": "/staffel-(\\d+)", "group": 1 },
+        "synopsis": { "metaContent": "og:description" },
+        "seriesUrl": {
+          "regexReplace": {
+            "source": "{url}",
+            "pattern": "^(.*?/serie/[^/]+).*$",
+            "replacement": "$1"
+          }
+        }
+      },
+      "emit": {
+        "mode": "preview",
+        "title": "{title}",
+        "seasonNumber": "{seasonNumber}",
+        "synopsis": "{synopsis}",
+        "seriesUrl": "{seriesUrl}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/serie/[^/]+/?$" },
+      "extract": {
+        "ogTitle": { "metaContent": "og:title" },
+        "title": {
+          "coalesce": [
+            { "selectorText": "h1.fw-bold" },
+            { "selectorText": "h1" },
+            {
+              "regexReplace": {
+                "source": "{ogTitle}",
+                "pattern": "\\s*\\|\\s*S\\.to\\s*$",
+                "replacement": ""
+              }
+            }
+          ]
+        },
+        "synopsis": { "metaContent": "og:description" }
+      },
+      "emit": {
+        "mode": "preview",
+        "title": "{title}",
+        "synopsis": "{synopsis}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathIncludes": "/suche" },
+          { "urlParamExists": "q" },
+          { "urlParamExists": "query" }
+        ]
+      },
+      "extract": {
+        "searchQuery": {
+          "coalesce": [
+            { "urlParam": "q" },
+            { "urlParam": "query" },
+            { "urlParam": "keyword" }
+          ]
+        }
+      },
+      "emit": {
+        "mode": "search",
+        "searchQuery": "{searchQuery}",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/beliebte-serien(?:/|$)" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Popular Series",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/neue-episoden(?:/|$)" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "New Episodes",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/serienkalender(?:/|$)" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Calendar",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/serienwuensche(?:/|$)" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Series Requests",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/serien(?:/|$)" },
+          { "pathRegex": "^/serie(?:/|$)" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "All Series",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/filme(?:/|$)" },
+          { "pathRegex": "^/film(?:/|$)" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Movies",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": {
+        "any": [
+          { "pathRegex": "^/account(?:/|$)" },
+          { "pathRegex": "^/profil(?:/|$)" },
+          { "pathRegex": "^/einstellungen(?:/|$)" }
+        ]
+      },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Account",
+        "pageUrl": "{url}"
+      }
+    },
+    {
+      "when": { "pathRegex": "^/$" },
+      "emit": {
+        "mode": "browsing",
+        "browsing": true,
+        "browsingContext": "Home",
+        "pageUrl": "{url}"
+      }
+    }
+  ],
+  "default": {
+    "emit": {
+      "mode": "browsing",
+      "browsing": true,
+      "browsingContext": "S.to",
+      "pageUrl": "{url}"
+    }
+  }
+}

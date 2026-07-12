@@ -1,0 +1,89 @@
+{
+  "id": "serienstream",
+  "name": "S.to",
+  "description": "Shows the series or movie you're watching, season & episode, episode title, and browsing or search activity",
+  "category": "Streaming",
+  "icon": "📺",
+  "logo": "logo.png",
+  "version": "1.0.0",
+  "author": "Syncr Contributors",
+  "urlPattern": "*://s.to/*",
+  "origins": [
+    "*://s.to/*",
+    "*://s.to",
+    "*://www.s.to/*",
+    "*://serienstream.to/*",
+    "*://serienstream.to",
+    "*://www.serienstream.to/*",
+    "*://serienstream.cx/*",
+    "*://serienstream.cx",
+    "*://www.serienstream.cx/*",
+    "*://186.2.175.5/*",
+    "*://186.2.175.5"
+  ],
+  "scraper": "remote",
+  "minEngineVersion": "2.0.0",
+  "buttonLabel": "Watch on S.to",
+  "activityType": "WATCHING",
+  "settings": [
+    { "type": "header", "label": "What's shown" },
+    {
+      "key": "showSeriesTitle",
+      "type": "toggle",
+      "label": "Show series title",
+      "description": "Include the series or movie name in your presence",
+      "default": true
+    },
+    {
+      "key": "showSeasonEpisode",
+      "type": "toggle",
+      "label": "Show season & episode",
+      "description": "Include season and episode numbers (e.g. S1 · E5)",
+      "default": true
+    },
+    {
+      "key": "showEpisodeTitle",
+      "type": "toggle",
+      "label": "Show episode title",
+      "description": "Include the episode name in the status line",
+      "default": true
+    },
+    {
+      "key": "showSearchQueries",
+      "type": "toggle",
+      "label": "Show search queries",
+      "description": "Include what you are searching for on S.to",
+      "default": true
+    },
+    { "type": "header", "label": "Browsing" },
+    {
+      "key": "shareBrowsing",
+      "type": "toggle",
+      "label": "Share browsing activity",
+      "description": "Show presence when browsing outside of watching or search",
+      "default": true
+    },
+    {
+      "key": "detailedBrowsing",
+      "type": "toggle",
+      "label": "Detailed browsing labels",
+      "description": "Show specific pages like Popular or Calendar instead of generic \"Browsing S.to\"",
+      "default": true
+    },
+    { "type": "header", "label": "Buttons" },
+    {
+      "key": "showWatchButton",
+      "type": "toggle",
+      "label": "Show watch button",
+      "description": "Add a button linking to the current episode",
+      "default": true
+    },
+    {
+      "key": "showSeriesButton",
+      "type": "toggle",
+      "label": "Show series button",
+      "description": "Add a button linking to the series page",
+      "default": true
+    }
+  ]
+}
