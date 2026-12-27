@@ -5,13 +5,16 @@
  * No subjects, senders, recipients, or message content.
  */
 
+// Never link to the live page URL: it contains message IDs and search keywords.
+const OPEN_URL = 'https://mail.proton.me/';
+
 module.exports = {
   id:         'proton-mail',
   name:       'Proton Mail',
   clientId:   '1521825889397112852',
   urlPattern: '*://mail.proton.me/*',
 
-  formatPresence({ mode, context, pageUrl }, syncr) {
+  formatPresence({ mode, context }, syncr) {
     const label = context || 'Browsing emails';
 
     const builder = syncr.presence()
@@ -21,8 +24,7 @@ module.exports = {
       .largeImage('proton_mail_logo', 'Proton Mail')
       .smallStatus('mail', 'Proton Mail');
 
-    const openUrl = pageUrl?.startsWith('https://') ? pageUrl : 'https://mail.proton.me/';
-    builder.button('Open Proton Mail', openUrl);
+    builder.button('Open Proton Mail', OPEN_URL);
 
     return builder.build();
   },

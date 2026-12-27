@@ -7,6 +7,10 @@
 
 const LOGO = 'https://raw.githubusercontent.com/DSyncr/activities/main/extension/activities/discord/logo.png';
 
+// Never link to the live page URL: it contains DM, server, channel, and application IDs.
+const CLIENT_URL     = 'https://discord.com/app';
+const DEV_PORTAL_URL = 'https://discord.com/developers/applications';
+
 function devSectionLabel(section) {
   const key = String(section ?? '').toLowerCase();
   const labels = {
@@ -44,8 +48,7 @@ module.exports = {
   urlPattern: '*://discord.com/*',
 
   formatPresence(data, syncr) {
-    const { mode, context, browsing, devSection, pageUrl } = data;
-    const openUrl = pageUrl?.startsWith('https://') ? pageUrl : null;
+    const { mode, context, browsing, devSection } = data;
 
     if (browsing || mode === 'browsing') {
       const builder = syncr.presence()
@@ -53,7 +56,7 @@ module.exports = {
         .details(context || 'Browsing Discord')
         .largeImage(LOGO, 'Discord');
 
-      if (openUrl) builder.button('Open Discord', openUrl);
+      builder.button('Open Discord', CLIENT_URL);
       return builder.build();
     }
 
@@ -91,10 +94,8 @@ module.exports = {
       .largeImage(LOGO, 'Discord');
 
     if (state) builder.state(state);
-    if (openUrl) {
-      const label = mode?.startsWith('dev_') ? 'Developer Portal' : 'Open Discord';
-      builder.button(label, openUrl);
-    }
+    if (mode?.startsWith('dev_')) builder.button('Developer Portal', DEV_PORTAL_URL);
+    else builder.button('Open Discord', CLIENT_URL);
 
     return builder.build();
   },

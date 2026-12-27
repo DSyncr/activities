@@ -277,6 +277,21 @@ function docStateLabel(docSection) {
   return slugToTitle(secondary.split('/')[0]);
 }
 
+const PUBLIC_HOSTS = new Set(['developers.cloudflare.com', 'www.cloudflare.com', 'cloudflare.com']);
+
+/**
+ * Dashboard URLs contain account IDs and domain names, so only public pages keep
+ * their path (without query or hash). Everything else links to a dashboard home.
+ */
+function safeButtonUrl(pageUrl) {
+  let url;
+  try { url = new URL(pageUrl); } catch { return null; }
+  if (url.protocol !== 'https:') return null;
+  if (PUBLIC_HOSTS.has(url.hostname)) return url.origin + url.pathname;
+  if (url.hostname === 'one.dash.cloudflare.com') return 'https://one.dash.cloudflare.com/';
+  return 'https://dash.cloudflare.com/';
+}
+
 function buildPresence(syncr, details, state, pageUrl, buttonLabel = 'Open Cloudflare') {
   const builder = syncr.presence()
     .playing('Cloudflare')
@@ -306,7 +321,7 @@ module.exports = {
       pageUrl,
     } = data;
 
-    const openUrl = pageUrl?.startsWith('https://') ? pageUrl : null;
+    const openUrl = safeButtonUrl(pageUrl);
 
     if (mode === 'auth') {
       return buildPresence(syncr, 'Signing in', null, openUrl);
